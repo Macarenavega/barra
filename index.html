@@ -239,8 +239,8 @@ a.exrx{display:flex;align-items:center;justify-content:center;min-height:48px;ma
 .toast{position:fixed;left:50%;bottom:calc(var(--dock-h, 158px) + 12px);transform:translate(-50%,20px);opacity:0;background:var(--ink);color:var(--surface);
   padding:8px 14px;border-radius:22px;font-size:14.5px;font-weight:700;transition:.3s;z-index:30;pointer-events:none;max-width:min(360px,calc(100% - 24px));display:flex;gap:8px;align-items:center;box-shadow:var(--shadow)}
 .toast.on{opacity:1;transform:translate(-50%,0)}
-.toast.can-undo{pointer-events:auto}
-.toast button{color:#F4F7EF;font-weight:800;padding:8px 10px;min-height:44px;text-decoration:underline;flex:none}
+.toast.can-undo{pointer-events:none}
+.toast button{color:#F4F7EF;font-weight:800;padding:8px 10px;min-height:44px;text-decoration:underline;flex:none;pointer-events:auto}
 .sheet.on ~ .toast.on{top:max(12px, env(safe-area-inset-top));bottom:auto}
 .sheet.on ~ .cheer{visibility:hidden!important;opacity:0!important}
 
@@ -348,6 +348,15 @@ button.pl-t{width:100%;text-align:left}
 .mode-t{display:inline-flex;margin:8px 0 4px;padding:3px;border-radius:999px;background:var(--bg);gap:2px}
 .mode-t button{min-height:44px;padding:8px 16px;border-radius:999px;font-weight:800;font-size:14px;color:var(--ink2)}
 .mode-t button[aria-pressed=true]{background:var(--accent-dark);color:var(--accent-ink)}
+.who{display:flex;gap:8px;margin-top:12px}
+.who button{flex:1;min-height:48px;border-radius:999px;background:var(--surface);border:1.5px solid var(--soft);font-weight:800;font-size:15px}
+.who button[aria-pressed=true]{background:var(--accent-dark);color:var(--accent-ink);border-color:var(--accent-dark)}
+.wrist{margin-top:10px;background:var(--tint);border-radius:18px;padding:12px 14px}
+.wrist b{display:block;font-family:var(--f-display);font-size:18px;font-weight:600;margin-bottom:6px}
+.wrist ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px}
+.wrist li,.wrist p{font-size:14.5px;line-height:1.4;font-weight:700}
+.wrist p{margin:8px 0 0}
+.art img.gif{animation:none;object-fit:contain;background:transparent}
 .plan-list .blk{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--accent-dark);padding:16px 2px 6px}
 .plan-list .blk:first-child{padding-top:2px}
 .cycle{margin:8px 0 0;font-size:13px;font-weight:800;color:var(--accent-dark)}
@@ -371,6 +380,7 @@ button.pl-t{width:100%;text-align:left}
     <div class="logo"><img src="icons/logo.png" alt="" aria-hidden="true">barra</div>
     <span class="top-date num" id="topDate"></span>
   </header>
+  <div class="who" id="who" role="group" aria-label="Persona"></div>
   <main id="view" class="stack" style="gap:20px"></main>
 </div>
 
@@ -510,6 +520,25 @@ const EX=[
     teach:{steps:['De pie, sujeta el asa con las dos manos, brazos estirados delante de los muslos.','Pega los codos a las costillas.','Flexiona solo los codos hasta cerca del pecho.','Baja despacio, sin echar el cuerpo atrás.'],cues:['Las muñecas siguen al antebrazo.','Rodillas un poco blandas.','La bajada cuenta tanto como la subida.'],mistakes:['Balancear la cadera para ayudar.','Separar los codos del cuerpo.','Dejar caer la pesa.'],safe:'Partida 16 kg. Con 22 kg, menos repeticiones, y para si arqueas la lumbar para subirla.'}},
   {id:'espBreath',esp:1,name:'Respiración tumbada',type:'time',mob:1,muscles:'Diafragma · calma',cue:'Inhala 4 y exhala 6. La tripa sube y baja.',vars:['Rodillas dobladas'],
     teach:{steps:['Boca arriba, rodillas dobladas, pies en el suelo, manos sobre la tripa.','Inhala por la nariz unos 4 segundos: la tripa sube.','Exhala unos 6 segundos: la tripa baja, suave.','Sigue así el tiempo de la serie, sin forzar.'],cues:['Hombros flojos.','El pecho se mueve poco.','La exhalación es más larga que la inhalación.'],mistakes:['Aguantar el aire.','Respirar solo en la parte alta del pecho.','Ir deprisa.'],safe:'Si te marea, vuelve a respirar normal. Esto es el cierre, no una prueba.'}},
+  // Opción kettlebell del día de movilidad. No sustituye el plan si el interruptor está apagado.
+  {id:'kbRemoMov',kb:1,name:'Remo con kettlebell',type:'reps',load:true,side:true,cap:24,muscles:'Espalda · bíceps',cue:'En lugar de los remos libres. Una mano en la silla, codo a la cadera, sin prisa.',vars:['Apoyo en silla']},
+  {id:'kbHalo',kb:1,name:'Halo con kettlebell',type:'reps',load:true,side:true,kg:12,cap:24,muscles:'Hombro · core',cue:'En lugar de la flexión con rotación. Círculo lento alrededor de la cabeza, costillas abajo.',vars:['Por los cuernos']},
+  {id:'kbPuente',kb:1,name:'Puente de glúteo con kettlebell',type:'time',load:true,side:true,cap:24,muscles:'Glúteo',cue:'En lugar del puente isométrico. Kettlebell sobre la cadera, con una toalla debajo. La cadera no baja.',vars:['A una pierna']},
+  // Rutina de Claudia. claudia:1 no entra en el plan de Maca ni en sus series.
+  {id:'clPress',claudia:1,name:'Press de pecho con mancuernas en banco, agarre neutro',type:'reps',load:true,muscles:'Pecho · tríceps',cue:'Palmas enfrentadas. La muñeca recta y alineada con el antebrazo.',vars:['Agarre neutro'],
+    teach:{steps:['Banco plano, una mancuerna en cada mano, palmas enfrentadas.','Baja hasta cerca del pecho, con los codos un poco hacia el cuerpo.','Empuja hacia arriba sin que la muñeca se doble hacia atrás.','Las dos mancuernas suben y bajan parejas.'],cues:['Con mancuerna o kettle, la muñeca recta y alineada con el antebrazo.','Mejor barra Z o mancuernas que barra recta, porque dejan rotar la muñeca.','Omóplatos apoyados en el banco.'],mistakes:['Doblar la muñeca hacia atrás.','Abrir los codos del todo hacia los lados.','Rebotar en el pecho.'],safe:'Evitar el kettle en rack y el goblet con peso alto: ahí la muñeca queda doblada hacia atrás. Aquí no hace falta ni lo uno ni lo otro.'}},
+  {id:'clRow',claudia:1,name:'Remo unilateral con mancuerna o kettle',type:'reps',load:true,side:true,muscles:'Espalda · bíceps',cue:'Apoyada en el banco. Muñeca recta, codo hacia la cadera.',vars:['Apoyo en el banco'],
+    teach:{steps:['Una mano y la rodilla de ese lado, apoyadas en el banco.','La otra mano lleva la mancuerna o la kettle. La muñeca sigue recta, en línea con el antebrazo.','Lleva el codo hacia la cadera, sin girar el tronco.','Baja despacio y cambia de lado.'],cues:['Con mancuerna o kettle, la muñeca recta y alineada con el antebrazo.','Muñequeras o straps si el agarre le cansa o le molesta.','El omóplato se junta hacia la columna.'],mistakes:['Encoger el hombro hacia la oreja.','Girar el tronco para ayudar.','Doblar la muñeca para sujetar más peso.'],safe:'Si la kettle le tuerce la muñeca, que use la mancuerna. Evitar el kettle en rack y el goblet con peso alto: ahí la muñeca queda doblada hacia atrás.'}},
+  {id:'clHombro',claudia:1,name:'Press de hombro con kettle o mancuerna, agarre neutro',type:'reps',load:true,side:true,muscles:'Hombro · tríceps',cue:'Palma hacia dentro. La kettle no va en rack.',vars:['Agarre neutro'],
+    teach:{steps:['De pie, glúteo y abdomen apretados.','Mancuerna o kettle con la palma hacia dentro, el peso al lado del hombro, no apoyado en el antebrazo.','Empuja hacia el techo y baja hasta el hombro, sin arquear la lumbar.','Luego el otro brazo.'],cues:['Con mancuerna o kettle, la muñeca recta y alineada con el antebrazo.','Si el agarre neutro no le molesta, puede ir subiendo carga. Si el agarre pronado o la extensión de muñeca le duele, que se quede en neutro.','Costillas metidas.'],mistakes:['Poner la kettle en rack.','Arquear la espalda para que suba.','Subir el hombro a la oreja.'],safe:'Evitar el kettle en rack y el goblet con peso alto: ahí la muñeca queda doblada hacia atrás. Mejor barra Z o mancuernas que barra recta, porque dejan rotar la muñeca.'}},
+  {id:'clJalon',claudia:1,name:'Jalón al pecho en polea, agarre neutro o triángulo',type:'reps',load:true,muscles:'Dorsal · bíceps',cue:'Agarre neutro o triángulo. Si el pronado duele, se queda en neutro.',vars:['Neutro o triángulo'],
+    teach:{steps:['Sentada en la polea alta, agarre neutro o con el triángulo.','Baja hacia el pecho, codos hacia el suelo, sin echar el cuello atrás.','Sube controlando, brazos casi estirados.','El tronco se queda quieto.'],cues:['Si el agarre neutro no le molesta, puede ir subiendo carga. Si el agarre pronado o la extensión de muñeca le duele, que se quede en neutro.','Muñequeras o straps si el agarre le cansa o le molesta.','El pecho se abre un poco, sin tirar del cuello.'],mistakes:['Pasar al agarre pronado ancho si duele.','Balancear el tronco.','Encoger los hombros al subir.'],safe:'Mejor barra Z o mancuernas que barra recta, porque dejan rotar la muñeca. En la polea, el neutro o el triángulo hacen ese papel.'}},
+  {id:'clLat',claudia:1,name:'Elevaciones laterales en polea o mancuerna',type:'reps',load:true,muscles:'Hombro',cue:'Hasta la altura del hombro. Muñeca recta, codo blando.',vars:['Polea o mancuerna'],
+    teach:{steps:['Polea baja, al lado del cuerpo, o una mancuerna.','Sube el brazo hasta la altura del hombro, codo un poco doblado.','La muñeca sigue recta: no se dobla para aguantar el cable.','Baja despacio. Si es a un lado, luego el otro.'],cues:['Con mancuerna o kettle, la muñeca recta y alineada con el antebrazo.','Muñequeras o straps si el agarre le cansa o le molesta.','No subas por encima del hombro.'],mistakes:['Encoger el trapecio.','Balancear el cuerpo.','Doblar la muñeca.'],safe:'Si la polea le tira raro de la muñeca, pasa a una mancuerna ligera.'}},
+  {id:'clTri',claudia:1,name:'Extensión de tríceps en polea con cuerda',type:'reps',load:true,muscles:'Tríceps',cue:'Codos pegados. La cuerda deja las palmas enfrentadas.',vars:['Cuerda'],
+    teach:{steps:['Polea alta, cuerda en las dos manos, palmas enfrentadas.','Codos quietos al lado del cuerpo.','Estira los codos hacia abajo y abre un poco la cuerda al final.','Vuelve despacio, sin que las muñecas se doblen hacia atrás.'],cues:['Con mancuerna o kettle, la muñeca recta y alineada con el antebrazo.','Si el agarre neutro no le molesta, puede ir subiendo carga. Si el agarre pronado o la extensión de muñeca le duele, que se quede en neutro.','Solo se mueve el antebrazo.'],mistakes:['Separar los codos del cuerpo.','Cargar el peso en la muñeca.','Usar la barra recta si molesta.'],safe:'Mejor barra Z o mancuernas que barra recta, porque dejan rotar la muñeca. La cuerda deja las palmas enfrentadas.'}},
+  {id:'clCore',claudia:1,name:'Pallof press o dead bug',type:'reps',muscles:'Core',cue:'Elige una. El dibujo es el dead bug: la lumbar no se despega.',vars:['Dead bug','Pallof'],
+    teach:{pic:'El dibujo es el dead bug. El pallof es la otra opción: de pie, empujando al frente sin girar.',steps:['Dead bug: boca arriba, brazos al techo y rodillas a 90°. Alarga un brazo y la pierna contraria, con la lumbar pegada. Eso es una repetición.','Pallof: de lado a una banda o a la polea, a la altura del pecho. Empuja las manos al frente y aguanta, sin que el tronco gire.','Haz 10 de la que elijas. En las dos, un lado y el otro.','Si el empuje del pallof le carga la muñeca, se queda en el dead bug.'],cues:['En el dead bug, la espalda baja no se despega.','En el pallof, el tronco no gira.','Si empuja la banda, la muñeca recta y alineada con el antebrazo.'],mistakes:['Arquear la lumbar en el dead bug.','Girar con el pallof.','Aguantar el aire.'],safe:'Si el empuje del pallof le carga la muñeca, que haga el dead bug. Ahí las manos no sostienen peso.'}},
 ];
 const EXM=Object.fromEntries(EX.map(e=>[e.id,e]));
 // Fichas de ExRx (solo el enlace; las animaciones no se copian ni se incrustan).
@@ -542,7 +571,7 @@ const PLAN={
     ['domExp',0,4,'4-6',120,'Subida rápida, bajada controlada','Barra'],['agarreFalso',0,3,'15-20"',60,'','Barra'],
     ['transicion',0,4,'5',90,'Codos hacia atrás','Barra'],['muNeg',0,3,'3-5',120,'Bajada lenta, codos pegados','Barra'],
     ['domLastre',0,4,'6-8',120,'','Barra'],['frontLever',0,4,'1 por lado',90,'1 izq + 1 der','Barra']]},
-  d3:{name:'Día 3 · Movilidad con fuerza',short:'Movilidad',dow:4,mins:'~55',climb:1,items:[
+  d3:{name:'Día 3 · Movilidad con fuerza',kbName:'Día 3 · Movilidad con kettlebell',short:'Movilidad',dow:4,mins:'~55',climb:1,items:[
     ...PRE.map(i=>[...i.slice(0,6),'A · Movilidad previa']),
     ['puenteIso',0,2,'15-30" por pierna',0,'Sin bajar la cadera','B · Isométricos'],['zancadaIso',0,2,'10" por pierna',0,'Talones siempre arriba','B · Isométricos'],
     ['sissy',0,2,'20-30"',0,'Balón entre las rodillas','B · Isométricos'],['isoMax',0,2,'20-30" por pierna',0,'','B · Isométricos'],
@@ -554,20 +583,15 @@ const PLAN={
     ['muNeg',0,2,'3',120,'Como el martes, menos volumen','Fuerza'],['archer',0,1,"AMRAP 8'",0,'Apunta cuántas series salen','Fuerza'],
     ['pressMilitar',0,2,'8',90,'','Fuerza'],['remoMancuerna',0,3,'10 por lado',90,'','Fuerza'],['goblet',2,3,'12',90,'','Fuerza'],
     ['curlFitball',0,2,'8-10 por pierna',60,'','Fuerza'],['sillaRomana',0,2,'8-10 por variante',60,'Isométrico: 20-30"','Fuerza'],['rotBanda',0,2,'12 por lado',45,'Resiste la rotación','Fuerza']]},
-  // No sale en la cuadrícula de los días. Solo si Maca activa la rutina especial.
-  esp:{name:'Rutina especial Maca',short:'Especial',dow:-1,mins:'~40',items:[
-    ['espDead',0,2,'6 por lado',20,'Aprende a apretar el abdomen','Entrada'],
-    ['espHalo',0,2,'6 por lado',20,'Hombros, sin prisa','Entrada'],
-    ['espSwing',0,4,'12',45,'El motor de la rutina','Metabólico'],
-    ['espGoblet',0,3,'10',45,'','Metabólico'],
-    ['espRow',0,3,'8 por lado',45,'','Metabólico'],
-    ['espPress',0,3,'6 por lado',60,'','Metabólico'],
-    ['espTwist',0,3,'8 por lado',30,'Pies quietos en el suelo','Core'],
-    ['espPlank',0,3,'30"',30,'','Core'],
-    ['espSide',0,2,'20" por lado',20,'','Core'],
-    ['espHollow',0,3,'20"',20,'Rodillas dobladas','Core'],
-    ['espCurl',0,3,'8',40,'','Brazos'],
-    ['espBreath',0,1,'90"',0,'Cierra aquí','Cierre']]},
+  // No sale en los días de Maca. Sus series llevan who:'claudia' y no se mezclan.
+  claudia:{name:'Rutina de Claudia',short:'Claudia',dow:-1,mins:'~40',items:[
+    ['clPress',0,3,'8-10',90,'Palmas enfrentadas','Tren superior'],
+    ['clRow',0,3,'10 por lado',90,'Apoyo en el banco','Tren superior'],
+    ['clHombro',0,3,'8 por lado',90,'Agarre neutro, sin rack','Tren superior'],
+    ['clJalon',0,3,'10',90,'Neutro o triángulo','Tren superior'],
+    ['clLat',0,3,'12',75,'Polea o mancuerna','Tren superior'],
+    ['clTri',0,3,'12',60,'Cuerda','Tren superior'],
+    ['clCore',0,3,'10',45,'Pallof o dead bug','Core']]},
 };
 const PRIO=['d1','d2','d4','d3'];
 // Modo kettlebell: qué cambia por qué. Mantiene las series de la sesión salvo que se indique otra cosa
@@ -586,12 +610,23 @@ const KB_ALT={
   curlFitball:{to:'kbCurl'},
   sillaRomana:{to:'kbBuenos'},
   rotBanda:{to:'kbPullThrough',note:'Sin girar la cadera'},
+  // Día 3, solo si ella enciende la opción de ese día
+  remosLibres:{to:'kbRemoMov',reps:'8 por lado',note:'Apoyo en silla, sin prisa'},
+  flexRot:{to:'kbHalo',reps:'6 por lado',note:'Círculo lento, costillas abajo'},
+  puenteIso:{to:'kbPuente',reps:'20" por pierna',note:'Kettlebell sobre la cadera'},
 };
-const isKb=()=>db.mode==='kb';
 const toKb=it=>{const a=KB_ALT[it[0]];if(!a)return it;
   return [a.to,0,a.sets??it[2],a.reps??it[3],a.rest??it[4],a.note??it[5],it[6]==='Barra'?'Kettlebell':it[6]]};
-// Ejercicios que no se usan en el modo actual (el equivalente del otro modo)
-const hiddenIds=()=>{const s=new Set(isKb()?Object.keys(KB_ALT):Object.values(KB_ALT).map(a=>a.to));if(!db.especial) EX.forEach(e=>{if(e.esp) s.add(e.id)});return s};
+// La opción kettlebell solo vive en el día 2 (tren superior) y el día 3 (movilidad).
+const kettleOn=day=>(day==='d2'||day==='d3')&&!!(db.kettle&&db.kettle[day]);
+const dayTitle=k=>{const p=PLAN[k];return (p&&kettleOn(k)&&p.kbName)||(p?p.name:'')};
+function hiddenIds(){
+  const s=new Set();
+  if(isClaudia()){EX.forEach(e=>{if(!e.claudia) s.add(e.id)});return s}
+  EX.forEach(e=>{if(e.esp||e.claudia||e.kb) s.add(e.id)});
+  ['d2','d3'].forEach(day=>{if(!kettleOn(day))return;PLAN[day].items.forEach(it=>{const a=KB_ALT[it[0]];if(a) s.delete(a.to)})});
+  return s;
+}
 // Ciclo de piernas de 5 semanas, empezando el lunes 16 nov 2026
 const CICLO0='2026-11-16';
 const cicloWeek=()=>((Math.floor(daysBetween(CICLO0,todayISO())/7)%5)+5)%5+1;
@@ -656,14 +691,65 @@ const POSE={
   espBreath:[
     hd(40,62)+limb(50,68,108,74,14,TP)+limb(108,74,132,66,8,SH)+`<ellipse cx="78" cy="70" rx="10" ry="6" fill="#DDE7D3" stroke="${LN}" stroke-width="1.5"/>`+`<line x1="28" y1="100" x2="144" y2="100" stroke="${LN}" stroke-width="3" stroke-linecap="round"/>`,
     hd(40,60)+limb(50,66,108,72,14,TP)+limb(108,72,132,64,8,SH)+`<ellipse cx="78" cy="66" rx="16" ry="10" fill="#DDE7D3" stroke="${LN}" stroke-width="1.5"/>`+`<line x1="28" y1="100" x2="144" y2="100" stroke="${LN}" stroke-width="3" stroke-linecap="round"/>`],
+  // Una sola postura: el halo no tiene un GIF que sea el círculo alrededor de la cabeza.
+  kbHalo:[hd(78,36)+limb(78,46,78,86,14,TP)+limb(78,86,62,112,8,SH)+limb(78,86,96,112,8,SH)+limb(70,54,48,46,7,SK)+limb(86,54,104,28,7,SK)+kb(108,18,.9)],
 };
+// GIFs fijos de ExerciseGymGifsDB v1.1.0. Solo donde el movimiento coincide.
+// Sin entrada, o si falla la red y aún no está en caché: el dibujo quieto o el nombre.
+const GIF_BASE='https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0';
+const GIF={
+  mariposa:'adductors/butterfly-yoga-pose',
+  cosaca:'glutes/weighted-cossack-squats-male',
+  zancRot:'hamstrings/world-greatest-stretch',
+  smith:'glutes/smith-squat',
+  bulgara:'quads/dumbbell-single-leg-split-squat',
+  rdl:'glutes/dumbbell-romanian-deadlift',
+  pantorrilla:'calves/dumbbell-standing-calf-raise',
+  domExp:'lats/pull-up',
+  domLastre:'lats/weighted-pull-up',
+  frontLever:'upper-back/front-lever-reps',
+  puenteIso:'glutes/low-glute-bridge-on-floor',
+  zancadaIso:'glutes/dumbbell-lunge',
+  sissy:'quads/weighted-sissy-squat',
+  mesaInv:'abs/reverse-plank-with-leg-lift',
+  remosLibres:'upper-back/inverted-row',
+  flexRot:'abs/push-up-to-side-plank',
+  archer:'pectorals/archer-push-up',
+  pressMilitar:'delts/dumbbell-standing-overhead-press',
+  remoMancuerna:'upper-back/dumbbell-one-arm-bent-over-row',
+  goblet:'glutes/kettlebell-goblet-squat',
+  curlFitball:'glutes/exercise-ball-one-legged-diagonal-kick-hamstring-curl',
+  sillaRomana:'spine/hyperextension',
+  rotBanda:'abs/band-horizontal-pallof-press',
+  kbHighPull:'traps/kettlebell-sumo-high-pull',
+  kbPullover:'pectorals/dumbbell-straight-arm-pullover',
+  kbRemoExc:'upper-back/kettlebell-one-arm-row',
+  kbRemoPesado:'upper-back/kettlebell-one-arm-row',
+  kbRemoMov:'upper-back/kettlebell-one-arm-row',
+  kbPress:'delts/kettlebell-one-arm-military-press-to-the-side',
+  kbPuente:'glutes/barbell-glute-bridge',
+  kbGoblet:'glutes/kettlebell-goblet-squat',
+  kbBulgara:'quads/dumbbell-single-leg-split-squat',
+  kbRdl1:'glutes/dumbbell-single-leg-deadlift',
+  clPress:'triceps/dumbbell-neutral-grip-bench-press',
+  clRow:'upper-back/dumbbell-one-arm-bent-over-row',
+  clHombro:'delts/dumbbell-standing-one-arm-palm-in-press',
+  clJalon:'lats/twin-handle-parallel-grip-lat-pulldown',
+  clLat:'delts/cable-one-arm-lateral-raise',
+  clTri:'triceps/cable-pushdown-with-rope-attachment',
+  clCore:'abs/dead-bug',
+};
+const NOGIF=new Set();
 function art(id,v=curVariant(id)){
-  const f=IMG[id],e=EXM[id];
+  const e=EXM[id];
   if(!e) return `<span class="art" data-label=""></span>`;
   const alt=esc(`${e.name}: ${e.vars[v]||e.vars[0]||''}`);
   const label=esc(e.name);
-  if(e.esp&&POSE[id]) return `<span class="art esp-art" data-label="${label}"><svg viewBox="0 0 160 120" role="img" aria-label="${alt}">${POSE[id][0]}</svg><svg class="peak" viewBox="0 0 160 120" aria-hidden="true">${POSE[id][1]}</svg></span>`;
-  return `<span class="art" data-label="${label}">${NOIMG.has(f)?'':`<img src="ex/${f}-a.webp" alt="${alt}" data-img="${f}" loading="lazy" decoding="async"><img class="peak" src="ex/${f}-b.webp" alt="" data-img="${f}" loading="lazy" decoding="async">`}</span>`;
+  const g=GIF[id], f=IMG[id]||'';
+  if(g&&!NOGIF.has(g)) return `<span class="art" data-label="${label}"><img class="gif" src="${GIF_BASE}/${g}.gif" alt="${alt}" data-gif="${esc(g)}" data-fallback="${esc(f)}" loading="lazy" decoding="async"></span>`;
+  if(POSE[id]) return `<span class="art esp-art" data-label="${label}"><svg viewBox="0 0 160 120" role="img" aria-label="${alt}">${POSE[id][0]}</svg></span>`;
+  if(f&&!NOIMG.has(f)) return `<span class="art" data-label="${label}"><img src="ex/${f}-a.webp" alt="${alt}" data-img="${f}" loading="lazy" decoding="async"></span>`;
+  return `<span class="art" data-label="${label}"></span>`;
 }
 
 // ---------- Punto de partida v4: marcas hasta el 23 de octubre ----------
@@ -697,9 +783,21 @@ const I3=n=>`<img class="i3" src="icons/${n}.png" alt="" aria-hidden="true">`;
 // Personajes clay: se leen de clay/<nombre>.png; si aún no existe, queda el marcador con su tamaño final
 const NOCLAY=new Set();
 const CLAY=(n,label,cls='')=>`<span class="clay ${cls}" data-label="${label}" aria-hidden="true">${NOCLAY.has(n)?'':`<img src="clay/${n}.png" alt="" data-clay="${n}">`}</span>`;
+document.addEventListener('load',ev=>{
+  const t=ev.target;
+  if(!t||t.tagName!=='IMG'||!t.dataset||!t.dataset.gif||!('caches' in window)) return;
+  const url=t.currentSrc||t.src; if(!url) return;
+  caches.open('barra-v6').then(async c=>{
+    if(await c.match(url)) return;
+    try{const res=await fetch(url,{mode:'no-cors'});await c.put(url,res)}catch(e){}
+  }).catch(()=>{});
+},true);
 document.addEventListener('error',ev=>{
   const d=ev.target.dataset;if(!d)return;
   if(d.clay){NOCLAY.add(d.clay);ev.target.remove()}
+  if(d.gif){NOGIF.add(d.gif);const a=ev.target.closest('.art');const fb=d.fallback||'';ev.target.remove();
+    if(a&&fb&&!NOIMG.has(fb)){const img=document.createElement('img');img.src='ex/'+fb+'-a.webp';img.alt='';img.decoding='async';img.dataset.img=fb;a.appendChild(img)}
+    return}
   if(d.img){if(ev.target.classList.contains('peak')){ev.target.remove();return}NOIMG.add(d.img);const a=ev.target.closest('.art');if(a)a.replaceChildren()}
 },true);
 function cheer(){const c=document.getElementById('cheer');clearTimeout(cheer.t);
@@ -728,7 +826,26 @@ if(!Array.isArray(db.hipo)) db.hipo=[];
 db.workouts=db.workouts.filter(w=>w&&typeof w.date==='string');
 db.workouts.forEach(w=>{if(!Array.isArray(w.sets)) w.sets=[]; if(w.note==null) w.note=''});
 migrateV4();
+function migrateWho(){
+  if(db.who!=='maca'&&db.who!=='claudia') db.who='maca';
+  if(!db.kettle||typeof db.kettle!=='object'||Array.isArray(db.kettle)) db.kettle={};
+  if(!db.whoV){if(db.mode==='kb'){db.kettle.d2=1;db.kettle.d3=1}db.whoV=1}
+}
+migrateWho();
 let seenRev=typeof db.rev==='number'?db.rev:0;
+function who(){return db.who==='claudia'?'claudia':'maca'}
+function isClaudia(){return who()==='claudia'}
+function owns(s){return ((s&&s.who)||'maca')===who()}
+function noteOf(w){if(!w)return '';return isClaudia()?(w.noteC||''):(w.note||'')}
+const WRIST=[
+  'Con mancuerna o kettle, la muñeca recta y alineada con el antebrazo.',
+  'Evitar el kettle en rack y el goblet con peso alto: ahí la muñeca queda doblada hacia atrás.',
+  'Si el agarre neutro no le molesta, puede ir subiendo carga. Si el agarre pronado o la extensión de muñeca le duele, que se quede en neutro.',
+  'Muñequeras o straps si el agarre le cansa o le molesta.',
+  'Mejor barra Z o mancuernas que barra recta, porque dejan rotar la muñeca.',
+];
+const wristBox=()=>`<div class="wrist"><b>Cuidar la muñeca</b><ul>${WRIST.map(t=>`<li>${esc(t)}</li>`).join('')}</ul><p>Hace seis años se rompió el radio y el cúbito. Ya está recuperada: esta sesión es para que no vuelva a molestar.</p></div>`;
+const gifCredit=()=>`<p class="credit">Animaciones de <a href="https://github.com/JahelCuadrado/ExerciseGymGifsDB" target="_blank" rel="noopener noreferrer">ExerciseGymGifsDB</a>, de Jahel Cuadrado. Ese repositorio no incluye licencia.</p>`;
 function dataCore(o){if(!o)return '';const {rev,...rest}=o;return JSON.stringify(rest)}
 const ui={view:'hoy',ex:'smith',pex:'smith',pt:null,sheet:null,fresh:null,dv:null,undo:null,wipeArm:false,histOpen:null,sy:0,opener:null};
 const hashView=location.hash.slice(1);
@@ -752,8 +869,13 @@ if(!prev||dataCore(prev)!==dataCore(db)) save()}
 const todayW=()=>db.workouts.find(w=>w.date===todayISO());
 const wBy=date=>db.workouts.find(w=>w.date===date)||null;
 function ensureToday(){let w=todayW();if(!w){w={date:todayISO(),note:'',sets:[]};db.workouts.push(w);db.workouts.sort((a,b)=>a.date<b.date?-1:1)}return w}
-const sessKey=()=>{const k=todayW()?.sess;return k&&PLAN[k]?k:null};
-const planItems=(k,w)=>{const it=PLAN[k].climb&&w?.climb?PLAN[k].items.filter(i=>/^[BD] /.test(i[6])):PLAN[k].items;return isKb()?it.map(toKb):it};
+const sessKey=()=>{
+  if(isClaudia()) return 'claudia';
+  const k=todayW()?.sess;
+  if(!k||k==='esp'||k==='claudia'||!PLAN[k]||PLAN[k].dow<0) return null;
+  return k;
+};
+const planItems=(k,w)=>{const p=PLAN[k];if(!p)return [];const it=p.climb&&w?.climb?p.items.filter(i=>/^[BD] /.test(i[6])):p.items;return kettleOn(k)?it.map(toKb):it};
 const planItem=id=>{const k=sessKey();return k?planItems(k,todayW()).find(i=>i[0]===id)||null:null};
 function unit(id,n){
   const e=EXM[id]; if(!e) return '';
@@ -762,10 +884,10 @@ function unit(id,n){
 }
 function best(sets){return sets.slice().sort((a,b)=>(b.v||0)-(a.v||0)||(b.kg||0)-(a.kg||0)||(b.val||0)-(a.val||0))[0]}
 function lastFor(id,before=todayISO()){
-  for(let i=db.workouts.length-1;i>=0;i--){const w=db.workouts[i];if(w.date>=before)continue;const s=w.sets.filter(x=>x.ex===id);if(s.length)return{w,sets:s}}
+  for(let i=db.workouts.length-1;i>=0;i--){const w=db.workouts[i];if(w.date>=before)continue;const s=w.sets.filter(x=>x.ex===id&&owns(x));if(s.length)return{w,sets:s}}
   return null;
 }
-function curVariant(id){for(let i=db.workouts.length-1;i>=0;i--){const s=db.workouts[i].sets.filter(x=>x.ex===id);if(s.length)return best(s).v||0}return 0}
+function curVariant(id){for(let i=db.workouts.length-1;i>=0;i--){const s=db.workouts[i].sets.filter(x=>x.ex===id&&owns(x));if(s.length)return best(s).v||0}return 0}
 function setsLine(sets){
   const kg=sets.map(s=>s.kg).filter(k=>k!=null),u=[...new Set(kg)];
   return sets.map(s=>s.val).join(' · ')+(kg.length?` (${u.length===1?u[0]:kg.join('/')} kg)`:'');
@@ -817,8 +939,9 @@ function shortVal(id,val){
   if(e.type==='min') return val+"'";
   return String(val);
 }
-function copySet(s){return {ex:s.ex,v:s.v||0,val:s.val,kg:s.kg??null,rpe:s.rpe??null}}
+function copySet(s){const o={ex:s.ex,v:s.v||0,val:s.val,kg:s.kg??null,rpe:s.rpe??null};if(s.who)o.who=s.who;return o}
 function pushSet(w,set){
+  if(!set.who&&isClaudia()) set.who='claudia';
   w.sets.push(set); ui.fresh=w.sets.length-1; const i=ui.fresh;
   if(!save()){w.sets.pop();ui.fresh=null;return false}
   ui.undo={op:'remove',date:w.date,index:i,set:copySet(set)};
@@ -835,6 +958,7 @@ function removeSet(w,index){
 function replaceSet(w,index,set){
   const prev=w.sets[index]; if(!prev) return false;
   const old=copySet(prev);
+  if(prev.who) set.who=prev.who; else delete set.who;
   w.sets[index]=set; ui.fresh=index;
   if(!save()){w.sets[index]=old;ui.fresh=null;return false}
   ui.undo={op:'replace',date:w.date,index,set:old};
@@ -843,7 +967,7 @@ function replaceSet(w,index,set){
 
 // ---------- Vistas ----------
 const monday=iso=>{const d=D(iso);d.setDate(d.getDate()-((d.getDay()+6)%7));return d.toLocaleDateString('sv')};
-const lastSess=key=>db.workouts.filter(w=>w.sess===key&&w.sets.length).at(-1)?.date;
+const lastSess=key=>db.workouts.filter(w=>key==='claudia'?w.sets.some(s=>s.who==='claudia'):w.sess===key&&w.sets.some(s=>(s.who||'maca')==='maca')).at(-1)?.date;
 function suggested(){
   const mon=monday(todayISO()),dow=D(todayISO()).getDay();
   const fixed=Object.keys(PLAN).find(k=>PLAN[k].dow===dow);
@@ -856,7 +980,7 @@ function tickFace(id,val,kg){
 }
 function ticksFor(id,v,n,sets){
   const e=EXM[id]; if(!e) return '';
-  const doneSets=sets.map((s,i)=>({...s,i})).filter(s=>s.ex===id);
+  const doneSets=sets.map((s,i)=>({...s,i})).filter(s=>s.ex===id&&owns(s));
   const pf=prefill(id,v);
   const kgTxt=pf.kg!=null?`, ${pf.kg} kg`:'';
   let html='';
@@ -871,51 +995,45 @@ function ticksFor(id,v,n,sets){
   }
   return html;
 }
-function espCard(){
-  const on=!!db.especial;
-  const l=lastSess('esp');
-  return `<section class="card esp-card"><button type="button" class="esp-toggle" data-act="especial" aria-pressed="${on}">
-      <span class="esp-kicker">Aparte del plan de tu amiga</span>
-      <b>Rutina especial Maca</b>
-      <small>${on?'Está activada. Si la quitas, lo que ya anotaste sigue en el historial.':'Core y brazos con una kettlebell, para entrenar sola. No forma parte de los días 1 a 4.'}</small>
-      <em>${on?ic('check')+'Activada · toca para quitarla':'Activar y entrenar'}</em>
-    </button>${on?`<button type="button" class="sess-btn esp-go" data-act="sess" data-v="esp"><b>Hacer la rutina especial</b><small>~40 min · kettlebell</small><em>${l?`Última: ${fShort(l)}`:'Entrenar ahora'}</em></button>`:''}</section>`;
-}
 function vPlan(sets){
   const k=sessKey(),w=todayW();
   if(!k){
     const mon=monday(todayISO()),sg=suggested(),dow=D(todayISO()).getDay(),rest=!Object.values(PLAN).some(p=>p.dow===dow);
     return `<section class="card group plan has-climber">${CLAY('dominada','Personaje en dominada','climber')}
-      <p class="eyebrow">Elige la sesión</p><div class="mode-t" role="group" aria-label="Material"><button type="button" data-act="mode" data-v="bar" aria-pressed="${!isKb()}">Barra</button><button type="button" data-act="mode" data-v="kb" aria-pressed="${isKb()}">Kettlebell</button></div><h2>${rest?(dow===6?'Hoy toca descanso o escalada':'Hoy toca descanso'):'¿Qué entrenas hoy?'}</h2>
-      <div class="sess-grid">${Object.entries(PLAN).filter(([key])=>key!=='esp').map(([key,p])=>{const l=lastSess(key),wk=l&&l>=mon;
-        return `<button type="button" class="sess-btn${wk?' wk':''}${key===sg?' sg':''}" data-act="sess" data-v="${key}"><b>${esc(isKb()&&p.kbName||p.name)}</b><small>${DIAL[p.dow]} · ${p.mins} min</small>
+      <p class="eyebrow">Elige la sesión</p><h2>${rest?(dow===6?'Hoy toca descanso o escalada':'Hoy toca descanso'):'¿Qué entrenas hoy?'}</h2>
+      <div class="sess-grid">${Object.entries(PLAN).filter(([,p])=>p.dow>=0).map(([key,p])=>{const l=lastSess(key),wk=l&&l>=mon;
+        return `<button type="button" class="sess-btn${wk?' wk':''}${key===sg?' sg':''}" data-act="sess" data-v="${key}"><b>${esc(p.name)}</b><small>${DIAL[p.dow]} · ${p.mins} min</small>
           <em>${wk?`${ic('check')}Hecha esta semana`:key===sg?(p.dow===dow?'Toca hoy':'La siguiente en prioridad'):l?`Última: ${fShort(l)}`:'Aún sin hacer'}</em></button>`}).join('')}</div>
-      <p class="warm">Si un día se cae, el orden de prioridad es Día 1, Día 2, Día 4, Día 3. Escalada: jueves ligera (técnica) y sábado, el mejor día.</p></section>${espCard()}`;
+      <p class="warm">Si un día se cae, el orden de prioridad es Día 1, Día 2, Día 4, Día 3. Escalada: jueves ligera (técnica) y sábado, el mejor día. La kettlebell, solo dentro del día 2 y del día 3.</p></section>`;
   }
   const p=PLAN[k],items=planItems(k,w);let blk=null;
   const cw=cicloWeek();
+  const canKettle=k==='d2'||k==='d3';
+  const onK=kettleOn(k);
   return `<section class="card group plan has-climber">${CLAY('dominada','Personaje en dominada','climber')}
-    <div class="plan-h"><div><p class="eyebrow">Sesión de hoy · ${p.mins} min</p><h2>${esc(k==='esp'?p.name:(isKb()&&p.kbName||p.name))}</h2></div>
-      <div class="plan-actions">${k==='esp'?`<button type="button" class="mini" data-act="especial">Quitar</button>`:''}<button type="button" class="mini" data-act="sess" data-v="">Cambiar</button></div></div>
-    ${k==='esp'?`<div class="esp-lead"><p><b>Para qué es.</b> La grasa de la tripa baja con trabajo de todo el cuerpo, no con mil abdominales. Los swings hacen ese trabajo. Después va el abdomen, directo, y al final un poco de brazos.</p><p><b>Sola.</b> Para si hay un dolor agudo en la lumbar, el cuello o el hombro. La espalda no se redondea. Esta rutina no lleva molino ni get-up con la pesa arriba: eso, mejor con alguien al lado.</p><p><b>El peso.</b> Cada ejercicio trae uno de partida (la sentadilla, 22 kg). Si solo tienes una kettlebell más pesada, haz menos repeticiones. Para cambiarlo, toca el nombre.</p></div>`:`<div class="mode-t" role="group" aria-label="Material"><button type="button" data-act="mode" data-v="bar" aria-pressed="${!isKb()}">Barra</button><button type="button" data-act="mode" data-v="kb" aria-pressed="${isKb()}">Kettlebell</button></div>`}
+    <div class="plan-h"><div><p class="eyebrow">${k==='claudia'?'Su sesión':'Sesión de hoy'} · ${p.mins} min</p><h2>${esc(dayTitle(k))}</h2></div>
+      <div class="plan-actions">${k==='claudia'?'':`<button type="button" class="mini" data-act="sess" data-v="">Cambiar</button>`}</div></div>
+    ${k==='claudia'?wristBox():''}
+    ${canKettle?`<div class="mode-t" role="group" aria-label="Opción kettlebell en este día"><button type="button" data-act="kettle" data-v="0" aria-pressed="${!onK}">Como el plan</button><button type="button" data-act="kettle" data-v="1" aria-pressed="${onK}">Con kettlebell</button></div><p class="warm">Solo en este día. Los otros días siguen como los escribió tu amiga.</p>`:''}
     ${k==='d1'?`<p class="cycle num">Semana ${cw} de 5 · ${CICLO_TXT[cw-1]}</p>`:''}
     ${p.climb?`<button type="button" class="climb-t" data-act="climb" aria-pressed="${!!w?.climb}">${w?.climb?ic('check'):''}Escalo hoy: solo bloques B y D</button>`:''}
     <ol class="plan-list">${items.map(([id,v,n0,reps,rest,note,b])=>{
       const e=EXM[id]; if(!e) return '';
       const d=dose(id); const n=d?d.sets:n0;
-      const done=sets.filter(s=>s.ex===id).length;
+      const done=sets.filter(s=>owns(s)&&s.ex===id).length;
       const pf=prefill(id,v);
       const head=b&&b!==blk?`<li class="blk">${blk=b}</li>`:'';
       const cap=done<n&&e.load&&pf.kg==null?'<span class="tick-kg">Falta el peso: toca el nombre</span>':'';
-      const presc=`<b>${esc(e.name)}</b><small class="num">${n} × ${esc(String(reps))}${e.vars.length>1?` · ${esc(e.vars[v]||'')}`:''}${e.kg!=null?` · ${e.kg} kg`:''}${rest?` · ${restTxt(rest)}`:''}</small>${note?`<em>${esc(note)}</em>`:''}${e.esp?'<em class="how">Toca el dibujo: cómo se hace</em>':''}`;
-      const row=e.esp
+      const how=!!e.teach;
+      const presc=`<b>${esc(e.name)}</b><small class="num">${n} × ${esc(String(reps))}${e.vars.length>1?` · ${esc(e.vars[v]||'')}`:''}${e.kg!=null?` · ${e.kg} kg`:''}${rest?` · ${restTxt(rest)}`:''}</small>${note?`<em>${esc(note)}</em>`:''}${how?'<em class="how">Toca el dibujo: cómo se hace</em>':''}`;
+      const row=how
         ? `<div class="pl"><button type="button" class="thumb sm" data-act="ex" data-ex="${id}" aria-label="Cómo hacer ${esc(e.name)}">${art(id,v)}</button><button type="button" class="pl-t" data-act="add" data-ex="${id}" data-v="${v}">${presc}</button></div>`
         : `<button type="button" class="pl" data-act="add" data-ex="${id}" data-v="${v}"><span class="thumb sm">${art(id,v)}</span><span class="pl-t">${presc}</span></button>`;
       return `${head}<li class="pl-row${done>=n?' done':''}">${row}
         <div class="ticks" role="group" aria-label="Series de ${esc(e.name)}">${ticksFor(id,v,n,sets)}</div>${cap}</li>`;
     }).join('')}</ol>
-    <p class="warm">${k==='esp'?'Toca el recuadro para el tilde y otra vez para quitarlo. El dibujo explica el ejercicio. El nombre cambia la cantidad.':'Cada recuadro es una serie, de la primera a la última. Tócalo para poner el tilde con esa cantidad; tócalo otra vez para quitarlo. Si la cantidad es otra, toca el nombre.'}</p>
-    <p class="warm">Hipopresivos en ayunas al levantarte. Estiramientos largos después de la fuerza, no antes.</p></section>`;
+    <p class="warm">${k==='claudia'?'Toca el recuadro para el tilde y otra vez para quitarlo. El dibujo explica el ejercicio. El nombre cambia la cantidad.':'Cada recuadro es una serie, de la primera a la última. Tócalo para poner el tilde con esa cantidad; tócalo otra vez para quitarlo. Si la cantidad es otra, toca el nombre.'}</p>
+    ${k==='claudia'?'':`<p class="warm">Hipopresivos en ayunas al levantarte. Estiramientos largos después de la fuerza, no antes.</p>`}${gifCredit()}</section>`;
 }
 const HIPO=['Brazos hacia atrás, pecho abierto, crecer hacia el techo','Brazos delante de la cara, escápulas separadas, tronco apenas inclinado',
   'Brazos por encima de la cabeza, algo adelantados, al ancho de hombros','Tronco inclinado, manos sobre las rodillas, hombros lejos de las orejas'];
@@ -938,7 +1056,7 @@ function loggedCards(sets){
   let h='';
   ids.forEach(id=>{
     const e=EXM[id]; if(!e) return;
-    const mine=sets.map((s,i)=>({...s,i})).filter(s=>s.ex===id);
+    const mine=sets.map((s,i)=>({...s,i})).filter(s=>s.ex===id&&owns(s));
     if(!mine.length) return;
     const lf=lastFor(id);
     h+=`<article class="card group"><header><div class="thumb">${art(id,mine.at(-1).v)}</div><div class="gt"><h3>${esc(e.name)}</h3><p>${esc(e.vars[mine.at(-1).v]||'')}</p></div>
@@ -952,43 +1070,46 @@ function loggedCards(sets){
   return h;
 }
 function vHoy(){
-  const w=todayW(),sets=w?w.sets:[],ids=[...new Set(sets.map(s=>s.ex).filter(id=>EXM[id]))];
-  const prev=db.workouts.filter(x=>x.date<todayISO()&&x.sets.length).at(-1);
+  const w=todayW(),all=w?w.sets:[],mine=all.filter(owns),ids=[...new Set(mine.map(s=>s.ex).filter(id=>EXM[id]))];
+  const prev=db.workouts.filter(x=>x.date<todayISO()&&x.sets.some(owns)).at(-1);
   const gap=prev?daysBetween(prev.date,todayISO()):null;
-  const nEnt=db.workouts.filter(x=>x.date<=todayISO()&&x.sets.length).length+(w&&w.sets.length?0:1);
+  const nEnt=db.workouts.filter(x=>x.date<=todayISO()&&x.sets.some(owns)).length+(mine.length?0:1);
   const sess=sessKey();
   const rest=gap>1?`<div><b>${gap}</b><span>días sin entrenar</span></div>`:gap===1?`<div><b>ayer</b><span>entrenaste</span></div>`:'';
-  let h=`<section class="head${sess?' head-work':''}"><p class="eyebrow">Entreno ${nEnt} · ${fLong(todayISO())}</p><h1 class="display">Hoy</h1>
-    <div class="kpis num"><div><b>${sets.length}</b><span>series</span></div><div><b>${ids.length}</b><span>ejercicios</span></div>${rest}${CLAY('sentado','Personaje sentado','sitter')}</div></section>`;
-  h+=vPlan(sets);
-  if(sess) h+=loggedCards(sets)+vHipo();
-  else h+=vHipo()+loggedCards(sets);
+  let h=`<section class="head${sess?' head-work':''}"><p class="eyebrow">${isClaudia()?'Claudia':'Maca'} · entreno ${nEnt} · ${fLong(todayISO())}</p><h1 class="display">Hoy</h1>
+    <div class="kpis num"><div><b>${mine.length}</b><span>series</span></div><div><b>${ids.length}</b><span>ejercicios</span></div>${rest}${CLAY('sentado','Personaje sentado','sitter')}</div></section>`;
+  h+=vPlan(all);
+  if(sess) h+=loggedCards(all)+(isClaudia()?'':vHipo());
+  else h+=vHipo()+loggedCards(all);
   if(ui.undo?.op==='replacdb') h+=`<button type="button" class="ghost" data-act="undo">Deshacer el borrado</button>`;
-  h+=`<section class="card note"><label for="note">${I3('notebook')}Notas del entreno</label><textarea id="note" rows="2" placeholder="Cómo te has sentido, si algo molesta…">${w?esc(w.note):''}</textarea></section>`;
+  h+=`<section class="card note"><label for="note">${I3('notebook')}Notas del entreno</label><textarea id="note" rows="2" placeholder="Cómo te has sentido, si algo molesta…">${esc(noteOf(w))}</textarea></section>`;
   ui.fresh=null;
   return h;
 }
 const metaTags=e=>[e.type==='time'?'Isométrico · segundos':e.type==='min'?'Minutos':'Repeticiones',e.load&&'Con peso',e.side&&'Por lado'].filter(Boolean);
 function vEjercicios(){
   const hid=hiddenIds(),act=EX.filter(e=>!e.old&&!hid.has(e.id));
-  return `<section class="head"><p class="eyebrow">${act.length} ejercicios de la semana tipo v4 · ${isKb()?'con kettlebell':'con barra'}</p><h1 class="display">Ejercicios</h1></section>
+  const eye=isClaudia()?'Rutina de Claudia · la muñeca, recta':`${act.length} ejercicios de la semana tipo v4`;
+  return `<section class="head"><p class="eyebrow">${eye}</p><h1 class="display">Ejercicios</h1></section>
+  ${isClaudia()?`<section class="card">${wristBox()}</section>`:''}
   <section class="grid">${act.map(e=>{const lf=lastFor(e.id,'9999'),b=lf&&best(lf.sets);return `<button type="button" class="card ex-card" data-act="ex" data-ex="${e.id}">
-    <div class="pic">${art(e.id)}</div><div><h3>${esc(e.name)}</h3><p class="num">${e.vars.length>1?esc(e.vars[curVariant(e.id)]||''):metaTags(e).slice(-1)[0]}${b?` · ${b.val} ${unit(e.id,b.val)}${b.kg!=null?` · ${b.kg} kg`:''}`:''}</p></div></button>`}).join('')}</section>`;
+    <div class="pic">${art(e.id)}</div><div><h3>${esc(e.name)}</h3><p class="num">${e.vars.length>1?esc(e.vars[curVariant(e.id)]||''):metaTags(e).slice(-1)[0]}${b?` · ${b.val} ${unit(e.id,b.val)}${b.kg!=null?` · ${b.kg} kg`:''}`:''}</p></div></button>`}).join('')}</section>${gifCredit()}`;
 }
 function vEjercicio(){
   const e=EXM[ui.ex]; if(!e){ui.view='ejercicios';return vEjercicios()}
   const cv=curVariant(e.id),lf=lastFor(e.id,'9999'),dv=ui.dv??cv;
   const inPlan=[];
-  Object.entries(PLAN).forEach(([key,p])=>{planItems(key,null).forEach(i=>{if(i[0]===e.id) inPlan.push(`${isKb()&&p.kbName||p.name}: ${i[2]} × ${i[3]}`)})});
+  Object.entries(PLAN).forEach(([key,p])=>{if((key==='claudia')!==isClaudia())return;planItems(key,null).forEach(i=>{if(i[0]===e.id) inPlan.push(`${dayTitle(key)}: ${i[2]} × ${i[3]}`)})});
   const tch=e.teach;
   const xr=EXRX[e.id];
-  return `<button type="button" class="back" data-act="${e.esp?'back':'tab'}" ${e.esp?'':`data-v="ejercicios"`}>${ic('back')}${e.esp?'Volver a la rutina':'Ejercicios'}</button>
+  return `<button type="button" class="back" data-act="${e.teach?'back':'tab'}" ${e.teach?'':`data-v="ejercicios"`}>${ic('back')}${e.teach?'Volver':'Ejercicios'}</button>
   <div class="hero-pic">${art(e.id,dv)}</div>
   ${xr?`<a class="exrx" href="${esc(xr.url)}" target="_blank" rel="noopener noreferrer">Ver animación en ExRx</a>${xr.note?`<p class="exrx-note">${esc(xr.note)}</p>`:''}`:''}
   <section class="head" style="padding-top:0"><h1 class="display" style="font-size:40px">${esc(e.name)}</h1>
     <div class="meta">${metaTags(e).map(t=>`<span class="tag">${t}</span>`).join('')}<span class="tag" style="background:var(--bg)">${esc(e.muscles)}</span></div></section>
   <p class="cue">${esc(e.cue)}</p>
-  ${tch?`<section class="card"><h2>Cómo se hace</h2><ol class="steps">${tch.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>
+  ${e.claudia?wristBox():''}
+  ${tch?`<section class="card">${tch.pic?`<p class="warm">${esc(tch.pic)}</p>`:''}<h2>Cómo se hace</h2><ol class="steps">${tch.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>
     <h2>Fíjate en</h2><ul class="cues">${tch.cues.map(s=>`<li>${esc(s)}</li>`).join('')}</ul>
     <h2>Errores frecuentes</h2><ul class="miss">${tch.mistakes.map(s=>`<li>${esc(s)}</li>`).join('')}</ul>
     <p class="safe"><b>Seguridad.</b> ${esc(tch.safe)}</p></section>`:''}
@@ -997,7 +1118,7 @@ function vEjercicio(){
     return `<li class="${c}${i===dv?' sel':''}" data-act="dv" data-v="${i}" tabindex="0" role="button" aria-pressed="${i===dv}"><span class="dot">${c==='done'?ic('check'):''}</span><span class="vn">${esc(v)}</span>${c==='cur'?'<span class="here">Estás aquí</span>':'<span></span>'}</li>`}).join('')}</ol></section>`:''}
   ${lf?`<section class="card"><h2>La última vez</h2><p style="margin:4px 0 0;color:var(--ink2);font-size:14px">${fLong(lf.w.date)} · ${esc(e.vars[best(lf.sets).v]||'')}</p>
     <div class="pill-row">${lf.sets.map(s=>`<span class="pill num">${s.val} ${unit(e.id,s.val)}${s.kg!=null?` · ${s.kg} kg`:''}${s.rpe?` · RPE ${s.rpe}`:''}</span>`).join('')}</div></section>`:''}
-  <div class="row2"><button type="button" class="ghost" data-act="pgo" data-ex="${e.id}">${ic('progreso')}Ver progreso</button><button type="button" class="ghost" data-act="add" data-ex="${e.id}" style="border-color:var(--accent);color:var(--accent-dark)">${ic('plus')}Registrar</button></div>`;
+  <div class="row2"><button type="button" class="ghost" data-act="pgo" data-ex="${e.id}">${ic('progreso')}Ver progreso</button><button type="button" class="ghost" data-act="add" data-ex="${e.id}" style="border-color:var(--accent);color:var(--accent-dark)">${ic('plus')}Registrar</button></div>${gifCredit()}`;
 }
 function dayPoint(sets,id){
   const e=EXM[id], b=best(sets); if(!b) return null;
@@ -1005,7 +1126,7 @@ function dayPoint(sets,id){
   return b;
 }
 function series(id){
-  return db.workouts.map(w=>{const s=w.sets.filter(x=>x.ex===id);if(!s.length)return null;const b=dayPoint(s,id);return b?{date:w.date,...b}:null}).filter(Boolean);
+  return db.workouts.map(w=>{const s=w.sets.filter(x=>x.ex===id&&owns(x));if(!s.length)return null;const b=dayPoint(s,id);return b?{date:w.date,...b}:null}).filter(Boolean);
 }
 function vProgreso(){
   let e=EXM[ui.pex]; if(!e){e=EX.find(x=>!x.old);ui.pex=e.id}
@@ -1053,18 +1174,19 @@ function chart(e,pts,m){
   return `<svg class="chart num" viewBox="0 0 ${W} ${H}" role="img" aria-label="Progreso de ${esc(e.name)}">${g}</svg>`;
 }
 function vHistorial(){
-  const ws=db.workouts.filter(w=>w.sets.length).slice().reverse();
+  const ws=db.workouts.map(w=>({...w,mine:w.sets.map((s,i)=>({...s,i})).filter(owns)})).filter(w=>w.mine.length).reverse();
   let h=`<section class="head">${I3('calendar')}<p class="eyebrow">${ws.length} ${ws.length===1?'entreno registrado':'entrenos registrados'}</p><h1 class="display">Historial</h1></section>`;
   if(!ws.length) h+=`<section class="card empty"><b>Todavía no hay entrenos</b><p>Cuando anotes una serie, aparecerá aquí.</p></section>`;
   let wk=null;
   ws.forEach(w=>{
     const mo=monday(w.date);
     if(mo!==wk){wk=mo;const n=ws.filter(x=>monday(x.date)===mo).length;h+=`<div class="week"><h2>Semana del ${D(mo).getDate()} ${MES[D(mo).getMonth()]}</h2><span>${n} ${n==1?'entreno':'entrenos'}</span></div>`}
-    const ids=[...new Set(w.sets.map(s=>s.ex))],d=D(w.date);
-    const sum=ids.filter(id=>EXM[id]).map(id=>`<strong>${esc(EXM[id].name)}</strong> ${setsLine(w.sets.filter(s=>s.ex===id))}`).join(' · ');
+    const ids=[...new Set(w.mine.map(s=>s.ex))],d=D(w.date);
+    const note=isClaudia()?(w.noteC||''):(w.note||'');
+    const sum=ids.filter(id=>EXM[id]).map(id=>`<strong>${esc(EXM[id].name)}</strong> ${setsLine(w.mine.filter(s=>s.ex===id))}`).join(' · ');
     h+=`<details class="card hist" ${ui.histOpen===w.date?'open':''}><summary><span class="dd num"><b>${d.getDate()}</b><span>${DIA[d.getDay()]}</span></span>
-      <span class="sum num">${sum}${w.note?`<em>${esc(w.note)}</em>`:''}</span><span class="count num">${w.sets.length} series</span></summary>
-      <div class="hist-sets num">${w.sets.map((s,i)=>{const e=EXM[s.ex];return `<button type="button" class="hist-set" data-act="edit" data-date="${w.date}" data-i="${i}"><b>${esc(e?e.name:s.ex)}</b><span>${s.val}${e?` ${unit(s.ex,s.val)}`:''}${s.kg!=null?` · ${s.kg} kg`:''}${s.rpe?` · RPE ${s.rpe}`:''}</span></button>`}).join('')}</div></details>`;
+      <span class="sum num">${sum}${note?`<em>${esc(note)}</em>`:''}</span><span class="count num">${w.mine.length} series</span></summary>
+      <div class="hist-sets num">${w.mine.map(s=>{const e=EXM[s.ex];return `<button type="button" class="hist-set" data-act="edit" data-date="${w.date}" data-i="${s.i}"><b>${esc(e?e.name:s.ex)}</b><span>${s.val}${e?` ${unit(s.ex,s.val)}`:''}${s.kg!=null?` · ${s.kg} kg`:''}${s.rpe?` · RPE ${s.rpe}`:''}</span></button>`}).join('')}</div></details>`;
   });
   return h+`<div class="rest-end">${CLAY('toalla','Personaje con toalla','rest')}</div>
     <button type="button" class="file-btn" data-act="export">Descargar copia</button>
@@ -1084,6 +1206,8 @@ function render(opts={}){
   document.getElementById('tabs').innerHTML=[['hoy','Hoy'],['ejercicios','Ejercicios'],['progreso','Progreso'],['historial','Historial']]
     .map(([k,l])=>`<button type="button" class="tab" data-act="tab" data-v="${k}" ${k===tab?'aria-current="page"':''}>${ic(k)}${l}</button>`).join('');
   document.getElementById('fabWrap').hidden=!(ui.view==='hoy'&&sessKey());
+  const whoEl=document.getElementById('who');
+  if(whoEl) whoEl.innerHTML=`<button type="button" data-act="who" data-v="maca" aria-pressed="${!isClaudia()}">Maca</button><button type="button" data-act="who" data-v="claudia" aria-pressed="${isClaudia()}">Claudia</button>`;
   document.getElementById('topDate').textContent=fShort(todayISO());
   const chip2=document.querySelector('#view .chips');
   if(chip2){
@@ -1118,7 +1242,7 @@ function lockScroll(on){
 const STEP={reps:1,time:5,min:1},DEF={reps:10,time:30,min:10};
 function prefill(id,pv){
   const e=EXM[id];
-  const w=todayW(), t=w&&w.sets.filter(s=>s.ex===id&&(pv==null||s.v===pv)).at(-1);
+  const w=todayW(), t=w&&w.sets.filter(s=>owns(s)&&s.ex===id&&(pv==null||s.v===pv)).at(-1);
   if(t) return {v:t.v||0,val:clampVal(t.val),kg:t.kg??null};
   const lf=lastFor(id), b=lf&&best(lf.sets), planned=dose(id);
   if(b) return {v:pv??b.v??0,val:clampVal(b.val),kg:b.kg??null};
@@ -1135,7 +1259,8 @@ function openSheet(id,edit,pv,date){
     ui.sheet={date:w.date,ex:s.ex,v:s.v||0,val:s.val,kg:s.kg??null,rpe:s.rpe??null,edit};
   }else{
     const tw=todayW();
-    id=id||(tw&&tw.sets.at(-1)?.ex)||(sessKey()&&planItems(sessKey(),tw)[0]?.[0])||EX.find(x=>!x.old)?.id;
+    const ownLast=tw&&[...tw.sets].reverse().find(owns);
+    id=id||(ownLast&&ownLast.ex)||(sessKey()&&planItems(sessKey(),tw)[0]?.[0])||EX.find(x=>!x.old&&(isClaudia()?x.claudia:!x.claudia&&!x.esp))?.id;
     if(!id||!EXM[id]) return;
     if(pv==null){const pi=planItem(id);if(pi)pv=pi[1]}
     ui.sheet={date:todayISO(),ex:id,...prefill(id,pv),rpe:null,edit:null};
@@ -1164,7 +1289,8 @@ function renderSheet(opts={}){
   const w=todayW(), lf=lastFor(S.ex), past=S.date!==todayISO(), time=e.type==='time';
   const d=past?null:dose(S.ex);
   const sess=sessKey()?planItems(sessKey(),w).map(i=>i[0]):[];
-  const hid=hiddenIds(), order=[...new Set([...sess,...(w?w.sets.map(s=>s.ex):[]),...EX.filter(x=>!x.old&&!hid.has(x.id)).map(x=>x.id)])].filter(id=>EXM[id]);
+  const hid=hiddenIds(), logged=w?w.sets.filter(owns).map(s=>s.ex):[];
+  const order=[...new Set([...sess,...logged,...EX.filter(x=>!x.old&&!hid.has(x.id)).map(x=>x.id)])].filter(id=>EXM[id]&&(isClaudia()?EXM[id].claudia:!EXM[id].claudia||logged.includes(id)));
   const lbl=(e.u||{reps:'repeticiones',time:'segundos',min:'minutos'}[e.type])+(e.side&&e.type!=='min'?' por lado':'');
   const shown=S.timer?Math.floor((Date.now()-S.timer)/1000):S.val;
   const bits=[];
@@ -1235,7 +1361,7 @@ function toast(msg,ms=1800,withUndo=false){
 toast.seq=0;
 function progMsg(id){
   const d=dose(id), e=EXM[id]; if(!d||!e||e.mob||d.top==null) return null;
-  const mine=(todayW()?.sets||[]).filter(s=>s.ex===id);
+  const mine=(todayW()?.sets||[]).filter(s=>s.ex===id&&owns(s));
   if(mine.length<d.sets||!mine.every(s=>s.val>=d.top)) return null;
   const kg=Math.max(0,...mine.map(s=>s.kg||0));
   if(e.cap&&kg>=e.cap) return 'Estás en el máximo del equipo: bajada de 3-4", pausa de 2", a una pierna o más reps';
@@ -1243,7 +1369,7 @@ function progMsg(id){
 }
 function finishToday(ex,edited){
   const w=todayW(); if(!w) return;
-  const n=w.sets.filter(s=>s.ex===ex).length, name=EXM[ex]?EXM[ex].name.toLowerCase():ex;
+  const n=w.sets.filter(s=>s.ex===ex&&owns(s)).length, name=EXM[ex]?EXM[ex].name.toLowerCase():ex;
   ui.view='hoy'; render();
   const pm=!edited&&progMsg(ex);
   const d=dose(ex);
@@ -1267,7 +1393,7 @@ function importCopy(text){
   if(!Array.isArray(db.hipo)) db.hipo=[];
   db.workouts=db.workouts.filter(w=>w&&typeof w.date==='string');
   db.workouts.forEach(w=>{if(!Array.isArray(w.sets)) w.sets=[]});
-  migrateV4();
+  migrateV4(); migrateWho();
   if(!save()){db=prev;toast('No se pudo restaurar');return}
   ui.undo={op:'replacdb',prev};
   ui.view='hoy'; render({top:true});
@@ -1290,12 +1416,9 @@ document.addEventListener('click',ev=>{
     case 'pt': ui.pt=+el.dataset.i; render(); break;
     case 'dv': ui.dv=+el.dataset.v; render(); break;
     case 'sess':{const w=ensureToday();w.sess=el.dataset.v||null;if(!save())break;render({top:true});break}
-    case 'especial':{const was=!!db.especial;const w0=todayW();const prevSess=w0?w0.sess:null;db.especial=was?0:1;
-      const w=db.especial?ensureToday():w0;if(db.especial)w.sess='esp';else if(w&&w.sess==='esp')w.sess=null;
-      if(!save()){db.especial=was?1:0;if(w)w.sess=prevSess;break}
-      render({top:true});toast(db.especial?'Rutina especial activada':'Rutina quitada. Lo anotado sigue en el historial',2800);break}
+    case 'who':{const next=el.dataset.v==='claudia'?'claudia':'maca';if(who()===next)break;const prev=db.who;db.who=next;if(!save()){db.who=prev;break}ui.view='hoy';render({top:true});break}
+    case 'kettle':{const k=sessKey();if(k!=='d2'&&k!=='d3')break;db.kettle=db.kettle||{};const prev=db.kettle[k]?1:0;db.kettle[k]=el.dataset.v==='1'?1:0;if(!save()){db.kettle[k]=prev;break}render();toast(db.kettle[k]?'Kettlebell en este día':'Este día, como el plan');break}
     case 'back': history.back(); break;
-    case 'mode':{db.mode=el.dataset.v==='kb'?'kb':'bar';if(!save())break;render();toast(db.mode==='kb'?'Modo kettlebell':'Modo barra');break}
     case 'untick':{const w=todayW();if(!w||!removeSet(w,+el.dataset.i))break;render();toast('Serie desmarcada',4000,true);break}
     case 'quick':{
       const id=el.dataset.ex, e=EXM[id]; if(!e) break;
@@ -1306,7 +1429,7 @@ document.addEventListener('click',ev=>{
       const w=ensureToday();
       const set={ex:id,v:pf.v,val:clampVal(pf.val),kg:clampKg(pf.kg),rpe:null};
       if(!pushSet(w,set)) break;
-      const n=w.sets.filter(s=>s.ex===id).length, d=dose(id), pm=progMsg(id);
+      const n=w.sets.filter(s=>s.ex===id&&owns(s)).length, d=dose(id), pm=progMsg(id);
       render(); if(d&&n===d.sets) cheer();
       toast(pm||`Serie ${n} de ${e.name.toLowerCase()}: ${set.val} ${unit(id,set.val)}${set.kg?` · ${set.kg} kg`:''}`,pm?4200:2200,true);
       break}
@@ -1317,9 +1440,9 @@ document.addEventListener('click',ev=>{
       render();break}
     case 'add': openSheet(el.dataset.ex||null,null,el.dataset.v!=null&&el.dataset.v!==''?+el.dataset.v:null); break;
     case 'edit': openSheet(null,+el.dataset.i,null,el.dataset.date||null); break;
-    case 'repeat':{const w=todayW();if(!w)break;const l=w.sets.filter(s=>s.ex===el.dataset.ex).at(-1);if(!l)break;
+    case 'repeat':{const w=todayW();if(!w)break;const l=[...w.sets].reverse().find(s=>s.ex===el.dataset.ex&&owns(s));if(!l)break;
       if(!pushSet(w,copySet(l))) break;
-      const n=w.sets.filter(s=>s.ex===l.ex).length,d=dose(l.ex);
+      const n=w.sets.filter(s=>s.ex===l.ex&&owns(s)).length,d=dose(l.ex);
       render(); if(d&&n===d.sets) cheer();
       toast(`Serie ${n} de ${EXM[l.ex].name.toLowerCase()} guardada`,2200,true);break}
     case 'close': closeSheet(); break;
@@ -1357,8 +1480,8 @@ document.addEventListener('click',ev=>{
     case 'wipe':
       if(!ui.wipeArm){ui.wipeArm=true;render();break}
       ui.wipeArm=false;
-      {const prev=structuredClone(db), mode=db.mode;
-        db={workouts:[],hipo:[],v4:1}; if(mode) db.mode=mode;
+      {const prev=structuredClone(db), person=who();
+        db={workouts:[],hipo:[],v4:1,who:person,kettle:{},whoV:1};
         if(!save()){db=prev;toast('No se pudo borrar');break}
         ui.undo={op:'replacdb',prev}; ui.view='hoy'; render({top:true}); toast('Datos borrados',8000,true)}
       break;
@@ -1380,7 +1503,7 @@ document.addEventListener('input',ev=>{
     const k=parseFloat(raw);
     if(Number.isFinite(k)) ui.sheet.kg=clampKg(k);
   }
-  if(ev.target.id==='note'){const w=ensureToday();w.note=ev.target.value;save()}
+  if(ev.target.id==='note'){const w=ensureToday();if(isClaudia())w.noteC=ev.target.value;else w.note=ev.target.value;save()}
 });
 document.addEventListener('focusout',ev=>{
   if(ev.target.id==='kg'&&ui.sheet){ui.sheet.kg=clampKg(ui.sheet.kg);ev.target.value=ui.sheet.kg??''}
