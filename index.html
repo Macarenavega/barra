@@ -426,7 +426,7 @@ const EX=[
   {id:'deadBug',old:1,name:'Dead bug',type:'reps',side:true,muscles:'Core',cue:'Lento, con la zona lumbar apoyada en el suelo.',vars:['Normal','Pausa de 2" extendido']},
   {id:'superman',old:1,name:'Superman suave',type:'reps',muscles:'Lumbar · glúteo',cue:'Pausa de 2" arriba. Sube poco y mira al suelo.',vars:['Suave']},
   {id:'prensa',old:1,name:'Prensa de piernas',type:'reps',load:true,muscles:'Cuádriceps · glúteo',cue:'Rango cómodo; las rodillas siguen la línea de los pies. Alternativa: sentadilla goblet ligera.',vars:['Máquina']},
-  {id:'goblet',name:'Sentadilla goblet',type:'reps',load:true,muscles:'Cuádriceps · glúteo',cap:24,cue:'Kettlebell pegada al pecho, codos por dentro de las rodillas. En el tope de 24 kg: bajada lenta o pausa abajo.',vars:['Sin apoyo, sin peso','Goblet con mancuerna','Kettlebell 24 kg']},
+  {id:'goblet',name:'Sentadilla goblet',type:'reps',load:true,muscles:'Cuádriceps · glúteo',cap:24,cue:'Kettlebell pegada al pecho, codos por dentro de las rodillas. En v5, utiliza la carga liviana indicada en el plan.',vars:['Sin apoyo, sin peso','Goblet con mancuerna','Kettlebell 24 kg','Kettlebell liviana']},
   {id:'puente',old:1,name:'Puente de glúteo',type:'reps',load:true,muscles:'Glúteo · isquios',cue:'Pausa de 2" arriba. Carga sobre la cadera solo si no molesta el sacro.',vars:['Con pausa','Con carga ligera','A una pierna']},
   {id:'zancada',old:1,name:'Zancada estática',type:'reps',side:true,muscles:'Cuádriceps · glúteo',cue:'Con apoyo de silla. Baja recto, sin echar el cuerpo hacia delante.',vars:['Con apoyo de silla','Sin apoyo']},
   {id:'curlFemoral',old:1,name:'Curl femoral en máquina',type:'reps',load:true,muscles:'Isquiotibiales',cue:'Mantén el peso hasta completar 3 × 12; después, sube.',vars:['Máquina']},
@@ -441,7 +441,7 @@ const EX=[
   {id:'smith',name:'Sentadilla Smith',type:'reps',load:true,muscles:'Cuádriceps · glúteo',cue:'Hasta 90°. Sube la carga cuando salgan 4 × 8; si el equipo no da más, bajada de 3-4" y pausa abajo.',vars:['Normal','Bajada 3-4" y pausa']},
   {id:'bulgara',name:'Zancada búlgara',type:'reps',load:true,side:true,cap:20,muscles:'Cuádriceps · glúteo',cue:'Pie de atrás en el banco, una mancuerna en cada mano. Baja recto.',vars:['Con mancuernas','Bajada lenta']},
   {id:'rdl',name:'Peso muerto rumano',type:'reps',load:true,cap:20,muscles:'Isquios · glúteo',cue:'Bajada de 3". Con el tope de 20 kg: a una pierna o pausa abajo.',vars:['Con mancuernas','Pausa abajo','A una pierna']},
-  {id:'hipThrust',name:'Hip thrust en Smith',type:'reps',load:true,muscles:'Glúteo',cue:'Pausa de 2" arriba, mentón recogido. Con el tope de carga, pasa a una pierna.',vars:['Dos piernas','A una pierna']},
+  {id:'hipThrust',name:'Hip thrust',type:'reps',load:true,muscles:'Glúteo',cue:'Pausa de 2" arriba, mentón recogido. Con el tope de carga, pasa a una pierna.',vars:['Dos piernas','A una pierna']},
   // Día 2 — Dominadas
   {id:'domExp',name:'Dominada explosiva',type:'reps',muscles:'Dorsal · bíceps',cue:'Pecho a la barra. Subida rápida, bajada controlada. "Rompe la barra" (rotación externa de hombros).',vars:['Pecho a la barra','Con lastre']},
   {id:'agarreFalso',name:'Colgado con agarre falso',type:'time',muscles:'Antebrazo · agarre',cue:'Muñeca por encima de la barra, hombros activos.',vars:['Agarre falso']},
@@ -452,7 +452,7 @@ const EX=[
   // Día 3 — Isométricos
   {id:'puenteIso',name:'Puente de glúteo isométrico a una pierna',type:'time',side:true,muscles:'Glúteo · isquios',cue:'Sin bajar la cadera, apoyando la punta del pie.',vars:['A una pierna']},
   {id:'zancadaIso',name:'Zancada isométrica con kettlebell',type:'time',side:true,muscles:'Cuádriceps · glúteo',cue:'Kettlebell de 24 kg. Talones siempre arriba.',vars:['Kettlebell 24 kg']},
-  {id:'sissy',name:'Sissy isométrica con carga',type:'time',muscles:'Cuádriceps',cue:'Aprieta un balón con las rodillas, rodillas por delante del torso.',vars:['Con carga']},
+  {id:'sissy',name:'Sissy isométrica con carga',type:'time',load:true,muscles:'Cuádriceps',cue:'Aprieta un balón con las rodillas, rodillas por delante del torso.',vars:['Con carga']},
   {id:'isoMax',name:'Isométrico unilateral de máxima fuerza',type:'time',side:true,muscles:'Pierna completa',cue:'Empuja el suelo al máximo sin moverte.',vars:['Máxima fuerza']},
   // Día 4 — Full body
   {id:'archer',name:'Push up Archer',type:'reps',u:'series',muscles:'Pecho · tríceps · core',cue:'AMRAP de 8\': alterna brazos y apunta cuántas series salen. Marca de partida: 25 series en 12\'.',vars:['AMRAP 8\'']},
@@ -540,7 +540,26 @@ const EX=[
   {id:'clCore',claudia:1,name:'Pallof press o dead bug',type:'reps',muscles:'Core',cue:'Elige una. El dibujo es el dead bug: la lumbar no se despega.',vars:['Dead bug','Pallof'],
     teach:{pic:'El dibujo es el dead bug. El pallof es la otra opción: de pie, empujando al frente sin girar.',steps:['Dead bug: boca arriba, brazos al techo y rodillas a 90°. Alarga un brazo y la pierna contraria, con la lumbar pegada. Eso es una repetición.','Pallof: de lado a una banda o a la polea, a la altura del pecho. Empuja las manos al frente y aguanta, sin que el tronco gire.','Haz 10 de la que elijas. En las dos, un lado y el otro.','Si el empuje del pallof le carga la muñeca, se queda en el dead bug.'],cues:['En el dead bug, la espalda baja no se despega.','En el pallof, el tronco no gira.','Si empuja la banda, la muñeca recta y alineada con el antebrazo.'],mistakes:['Arquear la lumbar en el dead bug.','Girar con el pallof.','Aguantar el aire.'],safe:'Si el empuje del pallof le carga la muñeca, que haga el dead bug. Ahí las manos no sostienen peso.'}},
 ];
+EX.push({"id":"v5belt","name":"Sentadilla con cinturón o en polea","type":"reps","muscles":"Cuádriceps · glúteo","cue":"Elige la máquina y registra la carga real.","vars":["Cinturón adelante","Máquina en polea"],"load":true});
+EX.push({"id":"v5bulgara","name":"Zancada búlgara con rotación","type":"reps","muscles":"Glúteo · cuádriceps","cue":"Con disco o mancuerna según el plan.","vars":["Disco","Mancuerna"],"load":true,"side":true});
+EX.push({"id":"v5rdl","name":"Peso muerto rumano","type":"reps","muscles":"Isquios · glúteo","cue":"Registra la carga real.","vars":["Bilateral"],"load":true});
+EX.push({"id":"v5pantVertical","name":"Pantorrilla en prensa vertical","type":"reps","muscles":"Gemelos","cue":"De pie en máquina de press vertical.","vars":["Prensa vertical"],"load":true});
+EX.push({"id":"v5domBanda","name":"Dominada asistida con banda","type":"reps","muscles":"Dorsal · bíceps","cue":"Bajada de 3 segundos; reduce asistencia al llegar a 4 × 6.","vars":["Banda gruesa","Banda media","Banda fina"]});
+EX.push({"id":"v5colgado","name":"Colgado pasivo","type":"time","muscles":"Agarre · hombros","cue":"Hombros activos.","vars":["Colgado"]});
+EX.push({"id":"v5prensa","name":"Prensa de piernas vertical","type":"reps","muscles":"Cuádriceps · glúteo","cue":"Registra la carga real.","vars":["Vertical"],"load":true});
+EX.push({"id":"v5stepUpE","name":"Step-up con carga","type":"reps","muscles":"Glúteo · cuádriceps","cue":"Con disco o mancuernas.","vars":["Disco","Mancuernas"],"load":true,"side":true});
+EX.push({"id":"v5puente2","name":"Puente de glúteo isométrico a dos piernas","type":"time","muscles":"Glúteo","cue":"A dos piernas.","vars":["Dos piernas"]});
+EX.push({"id":"v5sentIso","name":"Sentadilla isométrica asistida","type":"time","muscles":"Cuádriceps","cue":"Rango cómodo.","vars":["Con apoyo"]});
+EX.push({"id":"v5pant1","name":"Pantorrilla a una pierna","type":"reps","muscles":"Gemelos","cue":"Con apoyo; carga según el plan.","vars":["Sin peso","Disco o mancuerna"],"side":true,"load":true,"optionalLoad":true});
+EX.push({"id":"v5remoKB","name":"Remo con kettlebell a una mano","type":"reps","muscles":"Espalda · bíceps","cue":"Apoyo en banco; kettlebell liviana.","vars":["Apoyo en banco"],"side":true,"load":true});
+EX.push({"id":"v5zancada","name":"Zancada isométrica con kettlebell","type":"reps","muscles":"Cuádriceps · glúteo","cue":"Talones siempre arriba; carga liviana. Registrar repeticiones por pierna como indica la v5.","vars":["Kettlebell liviana"],"side":true,"load":true});
+EX.push({"id":"v5sentIsq","name":"Sentadilla profunda a isquios con peso","type":"reps","muscles":"Cadera · isquios","cue":"Peso liviano al pecho.","vars":["Peso al pecho"],"mob":1,"load":true,"optionalLoad":true});
+EX.push({"id":"v5rocks","name":"Squat rocks con peso","type":"reps","muscles":"Cadera · tobillo","cue":"Peso liviano al pecho.","vars":["Peso al pecho"],"mob":1,"load":true,"optionalLoad":true});
+EX.push({"id":"v5cosaca","name":"Sentadilla profunda a cosaca con peso","type":"reps","muscles":"Cadera · aductores","cue":"Peso liviano al pecho.","vars":["Peso al pecho"],"mob":1,"side":true,"load":true,"optionalLoad":true});
+EX.push({id:'v5rocks0',name:'Squat rocks sin peso',type:'reps',mob:1,muscles:'Cadera · tobillo',cue:'Balanceos en sentadilla, sin peso.',vars:['Sin peso']});
 const EXM=Object.fromEntries(EX.map(e=>[e.id,e]));
+delete EXM.goblet.cap;delete EXM.remoMancuerna.cap;
+for(const id of ["shinbox","v5sentIsq","mariposa","v5rocks","v5cosaca","zancRot","v5belt","v5bulgara","v5rdl","hipThrust","v5pantVertical","hombrosMun","v5domBanda","v5colgado","pushInc","remoPolea","pressHombro","plancha","superman","v5prensa","curlFemoral","stepUp","v5puente2","v5sentIso","v5pant1","halfSplit","paloma","sentIsq","squatRocks","cosaca","pushRod","remoMancuerna","goblet","v5remoKB","v5zancada","triceps","deadBug","v5stepUpE","puenteIso","sissy","pmr"]) if(EXM[id]) delete EXM[id].old;
 // Fichas de ExRx (solo el enlace; las animaciones no se copian ni se incrustan).
 const EXRX={
   espDead:{url:'https://exrx.net/WeightExercises/ErectorSpinae/BWAlternatingBirdDog',note:'En ExRx no está el dead bug. Lo más parecido es el bird dog alterno: a cuatro patas, brazo y pierna contrarios.'},
@@ -558,32 +577,700 @@ const EXRX={
 };
 
 // Sesiones de la rutina: [ejercicio, variante objetivo, series, reps, descanso en s, nota, bloque]
-const PRE=[['shinbox',0,1,'8 por lado',0,'','Movilidad previa'],['sentIsq',0,1,'12',0,'','Movilidad previa'],['mariposa',0,1,'8 por lado',0,'','Movilidad previa'],
-  ['squatRocks',0,1,'12',0,'','Movilidad previa'],['cosaca',0,1,'4 por lado',0,'','Movilidad previa'],['zancRot',0,1,'30" por lado',0,'','Movilidad previa']];
-const PRE_BARRA=[...PRE,['hombrosMun',0,1,"2'",0,'Antes de la barra','Movilidad previa']];
 const PLAN={
-  d1:{name:'Día 1 · Piernas',short:'Piernas',dow:1,mins:'~58',items:[...PRE,
-    ['smith',0,4,'6-8',150,'Sube carga cuando salgan 8 en todas','Fuerza'],['bulgara',0,3,'8-10 por pierna',90,'','Fuerza'],
-    ['rdl',0,4,'8-10',90,'Bajada de 3"','Fuerza'],['hipThrust',0,3,'8-10',90,'Pausa de 2" arriba','Fuerza'],
-    ['pantorrilla',3,3,'12-15 por pierna',45,'Pausa de 1-2" arriba','Fuerza'],
-    ['halfSplit',0,2,'30" por lado',0,'','Final'],['paloma',0,2,'30" por lado',0,'','Final']]},
-  d2:{name:'Día 2 · Dominadas',kbName:'Día 2 · Tirón con kettlebell',short:'Dominadas',dow:2,mins:'~59',items:[...PRE_BARRA,
-    ['domExp',0,4,'4-6',120,'Subida rápida, bajada controlada','Barra'],['agarreFalso',0,3,'15-20"',60,'','Barra'],
-    ['transicion',0,4,'5',90,'Codos hacia atrás','Barra'],['muNeg',0,3,'3-5',120,'Bajada lenta, codos pegados','Barra'],
-    ['domLastre',0,4,'6-8',120,'','Barra'],['frontLever',0,4,'1 por lado',90,'1 izq + 1 der','Barra']]},
-  d3:{name:'Día 3 · Movilidad con fuerza',kbName:'Día 3 · Movilidad con kettlebell',short:'Movilidad',dow:4,mins:'~55',climb:1,items:[
-    ...PRE.map(i=>[...i.slice(0,6),'A · Movilidad previa']),
-    ['puenteIso',0,2,'15-30" por pierna',0,'Sin bajar la cadera','B · Isométricos'],['zancadaIso',0,2,'10" por pierna',0,'Talones siempre arriba','B · Isométricos'],
-    ['sissy',0,2,'20-30"',0,'Balón entre las rodillas','B · Isométricos'],['isoMax',0,2,'20-30" por pierna',0,'','B · Isométricos'],
-    ['arco',0,1,"2'",0,'','C · Movilidad y fuerza'],['zancRot',0,1,"2' por lado",0,'','C · Movilidad y fuerza'],['cobra',0,1,"2'",0,'','C · Movilidad y fuerza'],
-    ['lateral',0,1,"1' por lado",0,'','C · Movilidad y fuerza'],['bebeFeliz',0,1,'50 por lado',0,'','C · Movilidad y fuerza'],['mesaInv',0,1,"3' en total",0,'','C · Movilidad y fuerza'],
-    ['remosLibres',0,1,'10',0,'','C · Movilidad y fuerza'],['flexRot',0,1,'20',0,'','C · Movilidad y fuerza'],
-    ['almohada',0,2,"1'",0,'','D · Cierre'],['flexorCadera',0,2,'6-8 + 10-30"',0,'','D · Cierre'],['halfSplit',0,2,'6-8 + 10-30"',0,'','D · Cierre'],['paloma',0,2,'6-8 + 10-30"',0,'','D · Cierre']]},
-  d4:{name:'Día 4 · Full body',short:'Full body',dow:5,mins:'~59',items:[...PRE_BARRA,
-    ['muNeg',0,2,'3',120,'Como el martes, menos volumen','Fuerza'],['archer',0,1,"AMRAP 8'",0,'Apunta cuántas series salen','Fuerza'],
-    ['pressMilitar',0,2,'8',90,'','Fuerza'],['remoMancuerna',0,3,'10 por lado',90,'','Fuerza'],['goblet',2,3,'12',90,'','Fuerza'],
-    ['curlFitball',0,2,'8-10 por pierna',60,'','Fuerza'],['sillaRomana',0,2,'8-10 por variante',60,'Isométrico: 20-30"','Fuerza'],['rotBanda',0,2,'12 por lado',45,'Resiste la rotación','Fuerza']]},
-  // No sale en los días de Maca. Sus series llevan who:'claudia' y no se mezclan.
+  "v5d1": {
+    "name": "Día 1 · Piernas A",
+    "dow": 1,
+    "mins": "~50",
+    "person": "maca",
+    "legs": true,
+    "items": [
+      [
+        "shinbox",
+        0,
+        1,
+        "8 por lado",
+        0,
+        "Sin peso",
+        "Movilidad previa"
+      ],
+      [
+        "v5sentIsq",
+        0,
+        1,
+        "10",
+        0,
+        "Peso liviano al pecho",
+        "Movilidad previa"
+      ],
+      [
+        "mariposa",
+        0,
+        1,
+        "8 por lado",
+        0,
+        "Sin peso",
+        "Movilidad previa"
+      ],
+      [
+        "v5rocks",
+        0,
+        1,
+        "10",
+        0,
+        "Peso liviano al pecho",
+        "Movilidad previa"
+      ],
+      [
+        "v5cosaca",
+        0,
+        1,
+        "4 por lado",
+        0,
+        "Peso liviano al pecho",
+        "Movilidad previa"
+      ],
+      [
+        "zancRot",
+        0,
+        1,
+        "30\" por lado",
+        0,
+        "",
+        "Movilidad previa"
+      ],
+      [
+        "v5belt",
+        0,
+        3,
+        "10-12",
+        90,
+        "Misma máquina que Elias; deja 2–3 repeticiones en reserva",
+        "Fuerza"
+      ],
+      [
+        "v5bulgara",
+        0,
+        3,
+        "8-10 por pierna",
+        90,
+        "Disco o mancuerna liviana",
+        "Fuerza"
+      ],
+      [
+        "v5rdl",
+        0,
+        3,
+        "8-10",
+        90,
+        "Carga liviana. Si solo tienes aprobado el RDL a una pierna asistido, usa «Peso muerto rumano a una pierna» en su lugar.",
+        "Fuerza"
+      ],
+      [
+        "hipThrust",
+        0,
+        3,
+        "10-12",
+        90,
+        "Carga actual del plan: 70 kg; +5 kg al lograr 3 × 12 con 2 RIR",
+        "Fuerza"
+      ],
+      [
+        "v5pantVertical",
+        0,
+        3,
+        "15",
+        45,
+        "Carga liviana",
+        "Fuerza"
+      ]
+    ]
+  },
+  "v5d2": {
+    "name": "Día 2 · Calistenia A",
+    "dow": 2,
+    "mins": "~52",
+    "person": "maca",
+    "legs": false,
+    "items": [
+      [
+        "hombrosMun",
+        0,
+        1,
+        "2'",
+        0,
+        "Antes de la barra",
+        "Movilidad previa"
+      ],
+      [
+        "v5domBanda",
+        0,
+        4,
+        "4-6",
+        120,
+        "Bajada de 3\"; bajar asistencia al llegar a 6 en todas",
+        "Barra"
+      ],
+      [
+        "v5colgado",
+        0,
+        3,
+        "15-25\"",
+        60,
+        "Hombros activos",
+        "Barra"
+      ],
+      [
+        "pushInc",
+        1,
+        3,
+        "8-12",
+        90,
+        "Manos a 40 cm; pasar a 30 cm al lograr 3 × 12",
+        "Fuerza"
+      ],
+      [
+        "remoPolea",
+        0,
+        3,
+        "10-12",
+        90,
+        "Agarre ancho · último nivel: 20/30/30",
+        "Fuerza"
+      ],
+      [
+        "pressHombro",
+        0,
+        3,
+        "10-12",
+        90,
+        "Último nivel: 10",
+        "Fuerza"
+      ],
+      [
+        "plancha",
+        1,
+        3,
+        "20-30\"",
+        60,
+        "Manos en banco",
+        "Fuerza"
+      ],
+      [
+        "superman",
+        0,
+        2,
+        "10",
+        60,
+        "Pausa de 2\" arriba; mirada al suelo",
+        "Fuerza"
+      ]
+    ]
+  },
+  "v5d3": {
+    "name": "Día 3 · Piernas B",
+    "dow": 4,
+    "mins": "~50",
+    "person": "maca",
+    "legs": true,
+    "items": [
+      [
+        "shinbox",
+        0,
+        1,
+        "8 por lado",
+        0,
+        "Sin peso",
+        "Movilidad previa"
+      ],
+      [
+        "v5sentIsq",
+        0,
+        1,
+        "10",
+        0,
+        "Peso liviano al pecho",
+        "Movilidad previa"
+      ],
+      [
+        "mariposa",
+        0,
+        1,
+        "8 por lado",
+        0,
+        "Sin peso",
+        "Movilidad previa"
+      ],
+      [
+        "v5rocks",
+        0,
+        1,
+        "10",
+        0,
+        "Peso liviano al pecho",
+        "Movilidad previa"
+      ],
+      [
+        "v5cosaca",
+        0,
+        1,
+        "4 por lado",
+        0,
+        "Peso liviano al pecho",
+        "Movilidad previa"
+      ],
+      [
+        "zancRot",
+        0,
+        1,
+        "30\" por lado",
+        0,
+        "",
+        "Movilidad previa"
+      ],
+      [
+        "v5prensa",
+        0,
+        3,
+        "12-15",
+        90,
+        "Liviana",
+        "Fuerza"
+      ],
+      [
+        "curlFemoral",
+        0,
+        3,
+        "12",
+        60,
+        "Último nivel: 25; sostener hasta 3 × 12",
+        "Fuerza"
+      ],
+      [
+        "stepUp",
+        0,
+        3,
+        "10 por pierna",
+        90,
+        "Escalón bajo, sin peso",
+        "Fuerza"
+      ],
+      [
+        "v5puente2",
+        0,
+        2,
+        "20-30\"",
+        45,
+        "A dos piernas",
+        "Fuerza"
+      ],
+      [
+        "v5sentIso",
+        0,
+        2,
+        "20-30\"",
+        45,
+        "Asistida, rango cómodo",
+        "Fuerza"
+      ],
+      [
+        "v5pant1",
+        0,
+        3,
+        "12-15 por pierna",
+        45,
+        "Sin peso, con apoyo",
+        "Fuerza"
+      ],
+      [
+        "halfSplit",
+        0,
+        2,
+        "30\" por lado",
+        0,
+        "Rango cómodo",
+        "Final"
+      ],
+      [
+        "paloma",
+        0,
+        2,
+        "30\" por lado",
+        0,
+        "Rango cómodo",
+        "Final"
+      ]
+    ]
+  },
+  "v5d4": {
+    "name": "Día 4 · Calistenia B con kettlebell",
+    "dow": 5,
+    "mins": "~53",
+    "person": "maca",
+    "legs": false,
+    "items": [
+      [
+        "shinbox",
+        0,
+        1,
+        "8 por lado",
+        0,
+        "Sin peso",
+        "Movilidad previa"
+      ],
+      [
+        "sentIsq",
+        0,
+        1,
+        "10",
+        0,
+        "Sin peso",
+        "Movilidad previa"
+      ],
+      [
+        "mariposa",
+        0,
+        1,
+        "8 por lado",
+        0,
+        "Sin peso",
+        "Movilidad previa"
+      ],
+      [
+        "v5rocks0",
+        0,
+        1,
+        "10",
+        0,
+        "Sin peso",
+        "Movilidad previa"
+      ],
+      [
+        "cosaca",
+        0,
+        1,
+        "4 por lado",
+        0,
+        "Sin peso",
+        "Movilidad previa"
+      ],
+      [
+        "zancRot",
+        0,
+        1,
+        "30\" por lado",
+        0,
+        "",
+        "Movilidad previa"
+      ],
+      [
+        "pushRod",
+        1,
+        3,
+        "8-12",
+        90,
+        "Bajada de 3\"",
+        "Fuerza"
+      ],
+      [
+        "remoMancuerna",
+        0,
+        3,
+        "10-12 por lado",
+        90,
+        "Último nivel: 8; subir al lograr 12 en todas",
+        "Fuerza"
+      ],
+      [
+        "goblet",
+        3,
+        3,
+        "10-12",
+        90,
+        "Kettlebell liviana; último nivel sin peso, 15 reps",
+        "Fuerza"
+      ],
+      [
+        "v5remoKB",
+        0,
+        2,
+        "10 por lado",
+        90,
+        "Kettlebell liviana, apoyo en banco",
+        "Fuerza"
+      ],
+      [
+        "v5zancada",
+        0,
+        2,
+        "10 por pierna",
+        60,
+        "Talones arriba, carga liviana",
+        "Fuerza"
+      ],
+      [
+        "triceps",
+        0,
+        3,
+        "12",
+        60,
+        "Último nivel: 12",
+        "Fuerza"
+      ],
+      [
+        "deadBug",
+        0,
+        3,
+        "12 por lado",
+        60,
+        "Lento, lumbar apoyada",
+        "Fuerza"
+      ]
+    ]
+  },
+  "v5e1": {
+    "name": "Día 1 · Piernas A",
+    "dow": 1,
+    "mins": "~56",
+    "person": "elias",
+    "legs": true,
+    "items": [
+      [
+        "shinbox",
+        0,
+        1,
+        "8 por lado",
+        0,
+        "Sin peso",
+        "Movilidad previa"
+      ],
+      [
+        "v5sentIsq",
+        0,
+        1,
+        "10",
+        0,
+        "Peso liviano al pecho",
+        "Movilidad previa"
+      ],
+      [
+        "mariposa",
+        0,
+        1,
+        "8 por lado",
+        0,
+        "Sin peso",
+        "Movilidad previa"
+      ],
+      [
+        "v5rocks",
+        0,
+        1,
+        "10",
+        0,
+        "Peso liviano al pecho",
+        "Movilidad previa"
+      ],
+      [
+        "v5cosaca",
+        0,
+        1,
+        "4 por lado",
+        0,
+        "Peso liviano al pecho",
+        "Movilidad previa"
+      ],
+      [
+        "zancRot",
+        0,
+        1,
+        "30\" por lado",
+        0,
+        "",
+        "Movilidad previa"
+      ],
+      [
+        "v5belt",
+        0,
+        4,
+        "6-8",
+        150,
+        "Carga actual del plan: 220 kg con cinturón o 60 kg en polea",
+        "Fuerza"
+      ],
+      [
+        "v5bulgara",
+        0,
+        3,
+        "8-10 por pierna",
+        90,
+        "Disco de 20 kg; subir disco antes de reps",
+        "Fuerza"
+      ],
+      [
+        "v5rdl",
+        0,
+        3,
+        "6-8",
+        90,
+        "Carga actual del plan: 120 kg",
+        "Fuerza"
+      ],
+      [
+        "hipThrust",
+        0,
+        3,
+        "8-10",
+        90,
+        "Carga actual del plan: 120 kg",
+        "Fuerza"
+      ],
+      [
+        "v5pantVertical",
+        0,
+        4,
+        "10-15",
+        45,
+        "Carga actual del plan: 120 kg",
+        "Fuerza"
+      ]
+    ]
+  },
+  "v5e3": {
+    "name": "Día 3 · Piernas B",
+    "dow": 4,
+    "mins": "~56",
+    "person": "elias",
+    "legs": true,
+    "items": [
+      [
+        "shinbox",
+        0,
+        1,
+        "8 por lado",
+        0,
+        "Sin peso",
+        "Movilidad previa"
+      ],
+      [
+        "v5sentIsq",
+        0,
+        1,
+        "10",
+        0,
+        "Peso liviano al pecho",
+        "Movilidad previa"
+      ],
+      [
+        "mariposa",
+        0,
+        1,
+        "8 por lado",
+        0,
+        "Sin peso",
+        "Movilidad previa"
+      ],
+      [
+        "v5rocks",
+        0,
+        1,
+        "10",
+        0,
+        "Peso liviano al pecho",
+        "Movilidad previa"
+      ],
+      [
+        "v5cosaca",
+        0,
+        1,
+        "4 por lado",
+        0,
+        "Peso liviano al pecho",
+        "Movilidad previa"
+      ],
+      [
+        "zancRot",
+        0,
+        1,
+        "30\" por lado",
+        0,
+        "",
+        "Movilidad previa"
+      ],
+      [
+        "v5prensa",
+        0,
+        4,
+        "10-12",
+        120,
+        "Dejar 1–2 repeticiones en reserva",
+        "Fuerza"
+      ],
+      [
+        "curlFemoral",
+        0,
+        4,
+        "8-12",
+        60,
+        "",
+        "Fuerza"
+      ],
+      [
+        "v5stepUpE",
+        0,
+        3,
+        "8-10 por pierna",
+        90,
+        "Con mancuernas o disco",
+        "Fuerza"
+      ],
+      [
+        "puenteIso",
+        0,
+        2,
+        "20-30\" por pierna",
+        45,
+        "A una pierna",
+        "Fuerza"
+      ],
+      [
+        "sissy",
+        0,
+        2,
+        "20-30\"",
+        45,
+        "Apretar balón con rodillas; rodillas delante del torso",
+        "Fuerza"
+      ],
+      [
+        "v5pant1",
+        1,
+        3,
+        "12-15 por pierna",
+        45,
+        "Con disco o mancuerna",
+        "Fuerza"
+      ],
+      [
+        "halfSplit",
+        0,
+        2,
+        "30\" por lado",
+        0,
+        "Rango cómodo",
+        "Final"
+      ],
+      [
+        "paloma",
+        0,
+        2,
+        "30\" por lado",
+        0,
+        "Rango cómodo",
+        "Final"
+      ]
+    ]
+  },
   claudia:{name:'Rutina de Claudia',short:'Claudia',dow:-1,mins:'~40',items:[
     ['clPress',0,3,'8-10',90,'Palmas enfrentadas','Tren superior'],
     ['clRow',0,3,'10 por lado',90,'Apoyo en el banco','Tren superior'],
@@ -591,47 +1278,16 @@ const PLAN={
     ['clJalon',0,3,'10',90,'Neutro o triángulo','Tren superior'],
     ['clLat',0,3,'12',75,'Polea o mancuerna','Tren superior'],
     ['clTri',0,3,'12',60,'Cuerda','Tren superior'],
-    ['clCore',0,3,'10',45,'Pallof o dead bug','Core']]},
+    ['clCore',0,3,'10',45,'Pallof o dead bug','Core']]}
 };
-const PRIO=['d1','d2','d4','d3'];
-// Modo kettlebell: qué cambia por qué. Mantiene las series de la sesión salvo que se indique otra cosa
-const KB_ALT={
-  smith:{to:'kbGoblet',reps:'8-10',rest:120,note:'Tempo: bajada 3" y pausa 2"'},
-  bulgara:{to:'kbBulgara'},
-  rdl:{to:'kbRdl1',reps:'8-10 por pierna',note:'Bajada de 3"'},
-  hipThrust:{to:'kbHip1',reps:'8-10 por pierna',note:'Pausa de 2" arriba'},
-  domExp:{to:'kbHighPull',reps:'5 por lado',note:'Rápido arriba, controlado abajo'},
-  agarreFalso:{to:'kbCarry',reps:'30-40" por lado'},
-  transicion:{to:'kbPullover',reps:'8-10',note:''},
-  muNeg:{to:'kbRemoExc',reps:'5 por lado',note:'Codo pegado al cuerpo'},
-  domLastre:{to:'kbRemoPesado',reps:'6-8 por lado',note:'Pausa de 2" arriba'},
-  frontLever:{to:'kbHollow',reps:'6 lentas',note:'Lumbar pegada al suelo'},
-  pressMilitar:{to:'kbPress',reps:'8 por lado'},
-  curlFitball:{to:'kbCurl'},
-  sillaRomana:{to:'kbBuenos'},
-  rotBanda:{to:'kbPullThrough',note:'Sin girar la cadera'},
-  // Día 3, solo si ella enciende la opción de ese día
-  remosLibres:{to:'kbRemoMov',reps:'8 por lado',note:'Apoyo en silla, sin prisa'},
-  flexRot:{to:'kbHalo',reps:'6 por lado',note:'Círculo lento, costillas abajo'},
-  puenteIso:{to:'kbPuente',reps:'20" por pierna',note:'Kettlebell sobre la cadera'},
-};
-const toKb=it=>{const a=KB_ALT[it[0]];if(!a)return it;
-  return [a.to,0,a.sets??it[2],a.reps??it[3],a.rest??it[4],a.note??it[5],it[6]==='Barra'?'Kettlebell':it[6]]};
-// La opción kettlebell solo vive en el día 2 (tren superior) y el día 3 (movilidad).
-const kettleOn=day=>(day==='d2'||day==='d3')&&!!(db.kettle&&db.kettle[day]);
-const dayTitle=k=>{const p=PLAN[k];return (p&&kettleOn(k)&&p.kbName)||(p?p.name:'')};
-function hiddenIds(){
-  const s=new Set();
-  if(isClaudia()){EX.forEach(e=>{if(!e.claudia) s.add(e.id)});return s}
-  EX.forEach(e=>{if(e.esp||e.claudia||e.kb) s.add(e.id)});
-  ['d2','d3'].forEach(day=>{if(!kettleOn(day))return;PLAN[day].items.forEach(it=>{const a=KB_ALT[it[0]];if(a) s.delete(a.to)})});
-  return s;
-}
-// Ciclo de piernas de 5 semanas, empezando el lunes 16 nov 2026
-const CICLO0='2026-11-16';
-const cicloWeek=()=>((Math.floor(daysBetween(CICLO0,todayISO())/7)%5)+5)%5+1;
-const CICLO_TXT=['2-3 repeticiones en reserva','2-3 repeticiones en reserva','1-2 repeticiones en reserva','1-2 repeticiones en reserva','Descarga: la mitad de las series'];
-
+const activeKeys=()=>Object.keys(PLAN).filter(k=>k==='claudia'?isClaudia():PLAN[k].person===who());
+const dayTitle=k=>PLAN[k]?.name||'';
+const sessionField=()=>isElias()?'sessE5':'sessM5';
+const noteField=()=>isClaudia()?'noteC':isElias()?'noteE':'note';
+const activeIds=()=>new Set(activeKeys().flatMap(k=>PLAN[k].items.map(i=>i[0])).concat(who()==='maca'?['pmr']:[]));
+function hiddenIds(){const a=activeIds();return new Set(EX.filter(e=>!a.has(e.id)).map(e=>e.id))}
+const cicloWeek=()=>((Math.max(0,Math.floor(daysBetween(db.v5Start||monday(todayISO()),todayISO())/7)))%4)+1;
+const CICLO_TXT=['2–3 repeticiones en reserva','2–3 repeticiones en reserva','1–2 repeticiones en reserva','Descarga: mitad de series'];
 
 // Ilustraciones clay propias (a/b en bucle). Si falta el archivo, queda un hueco marcado con el nombre.
 const IMG={pushInc:'push-up-inclinado',pushRod:'push-up-rodillas',remoPolea:'remo-polea-baja',remoMancuerna:'remo-mancuerna',pressHombro:'press-hombro-maquina',
@@ -745,7 +1401,7 @@ function art(id,v=curVariant(id)){
   if(!e) return `<span class="art" data-label=""></span>`;
   const alt=esc(`${e.name}: ${e.vars[v]||e.vars[0]||''}`);
   const label=esc(e.name);
-  const g=GIF[id], f=IMG[id]||'';
+  const g=GIF[id]||({v5remoKB:GIF.kbRemoMov,v5puente2:GIF.puenteIso}[id]), f=IMG[id]||({v5remoKB:IMG.remoMancuerna,v5puente2:IMG.puente}[id])||'';
   if(g&&!NOGIF.has(g)) return `<span class="art" data-label="${label}"><img class="gif" src="${GIF_BASE}/${g}.gif" alt="${alt}" data-gif="${esc(g)}" data-fallback="${esc(f)}" loading="lazy" decoding="async"></span>`;
   if(POSE[id]) return `<span class="art esp-art" data-label="${label}"><svg viewBox="0 0 160 120" role="img" aria-label="${alt}">${POSE[id][0]}</svg></span>`;
   if(f&&!NOIMG.has(f)) return `<span class="art" data-label="${label}"><img src="ex/${f}-a.webp" alt="${alt}" data-img="${f}" loading="lazy" decoding="async"></span>`;
@@ -827,16 +1483,18 @@ db.workouts=db.workouts.filter(w=>w&&typeof w.date==='string');
 db.workouts.forEach(w=>{if(!Array.isArray(w.sets)) w.sets=[]; if(w.note==null) w.note=''});
 migrateV4();
 function migrateWho(){
-  if(db.who!=='maca'&&db.who!=='claudia') db.who='maca';
+  if(!['maca','elias','claudia'].includes(db.who)) db.who='maca';
   if(!db.kettle||typeof db.kettle!=='object'||Array.isArray(db.kettle)) db.kettle={};
   if(!db.whoV){if(db.mode==='kb'){db.kettle.d2=1;db.kettle.d3=1}db.whoV=1}
 }
 migrateWho();
 let seenRev=typeof db.rev==='number'?db.rev:0;
-function who(){return db.who==='claudia'?'claudia':'maca'}
+function who(){return ['elias','claudia'].includes(db.who)?db.who:'maca'}
 function isClaudia(){return who()==='claudia'}
+function isElias(){return who()==='elias'}
+const personName=()=>({maca:'Maca',elias:'Elias',claudia:'Claudia'})[who()];
 function owns(s){return ((s&&s.who)||'maca')===who()}
-function noteOf(w){if(!w)return '';return isClaudia()?(w.noteC||''):(w.note||'')}
+function noteOf(w){return w?.[noteField()]||''}
 const WRIST=[
   'Con mancuerna o kettle, la muñeca recta y alineada con el antebrazo.',
   'Evitar el kettle en rack y el goblet con peso alto: ahí la muñeca queda doblada hacia atrás.',
@@ -847,7 +1505,7 @@ const WRIST=[
 const wristBox=()=>`<div class="wrist"><b>Cuidar la muñeca</b><ul>${WRIST.map(t=>`<li>${esc(t)}</li>`).join('')}</ul><p>Hace seis años se rompió el radio y el cúbito. Ya está recuperada: esta sesión es para que no vuelva a molestar.</p></div>`;
 const gifCredit=()=>`<p class="credit">Animaciones de <a href="https://github.com/JahelCuadrado/ExerciseGymGifsDB" target="_blank" rel="noopener noreferrer">ExerciseGymGifsDB</a>, de Jahel Cuadrado. Ese repositorio no incluye licencia.</p>`;
 function dataCore(o){if(!o)return '';const {rev,...rest}=o;return JSON.stringify(rest)}
-const ui={view:'hoy',ex:'smith',pex:'smith',pt:null,sheet:null,fresh:null,dv:null,undo:null,wipeArm:false,histOpen:null,sy:0,opener:null};
+const ui={view:'hoy',ex:[...activeIds()][0],pex:[...activeIds()][0],pt:null,sheet:null,fresh:null,dv:null,undo:null,wipeArm:false,histOpen:null,sy:0,opener:null};
 const hashView=location.hash.slice(1);
 if(['hoy','ejercicios','progreso','historial'].includes(hashView)) ui.view=hashView;
 
@@ -871,11 +1529,11 @@ const wBy=date=>db.workouts.find(w=>w.date===date)||null;
 function ensureToday(){let w=todayW();if(!w){w={date:todayISO(),note:'',sets:[]};db.workouts.push(w);db.workouts.sort((a,b)=>a.date<b.date?-1:1)}return w}
 const sessKey=()=>{
   if(isClaudia()) return 'claudia';
-  const k=todayW()?.sess;
-  if(!k||k==='esp'||k==='claudia'||!PLAN[k]||PLAN[k].dow<0) return null;
+  const k=todayW()?.[sessionField()];
+  if(!k||!activeKeys().includes(k)) return null;
   return k;
 };
-const planItems=(k,w)=>{const p=PLAN[k];if(!p)return [];const it=p.climb&&w?.climb?p.items.filter(i=>/^[BD] /.test(i[6])):p.items;return kettleOn(k)?it.map(toKb):it};
+const planItems=(k,w)=>{const p=PLAN[k];if(!p)return [];return k==='v5d1'&&db.v5RdlAssist?p.items.map(i=>i[0]==='v5rdl'?['pmr',0,i[2],'8-10 por pierna',i[4],'Con apoyo; carga según lo aprobado',i[6]]:i):p.items};
 const planItem=id=>{const k=sessKey();return k?planItems(k,todayW()).find(i=>i[0]===id)||null:null};
 function unit(id,n){
   const e=EXM[id]; if(!e) return '';
@@ -930,7 +1588,7 @@ function dose(id){
   const pi=planItem(id), e=EXM[id];
   if(!pi||!e) return null;
   let sets=pi[2];
-  if(sessKey()==='d1'&&cicloWeek()===5&&!e.mob) sets=Math.max(1,Math.ceil(sets/2));
+  if(!isClaudia()&&cicloWeek()===4&&!e.mob) sets=Math.max(1,Math.ceil(sets/2));
   return {v:pi[1],sets,reps:pi[3],rest:pi[4],note:pi[5],block:pi[6],target:parseTarget(id,pi[3]),top:repTop(e,pi[3])};
 }
 function shortVal(id,val){
@@ -941,7 +1599,7 @@ function shortVal(id,val){
 }
 function copySet(s){const o={ex:s.ex,v:s.v||0,val:s.val,kg:s.kg??null,rpe:s.rpe??null};if(s.who)o.who=s.who;return o}
 function pushSet(w,set){
-  if(!set.who&&isClaudia()) set.who='claudia';
+  if(!set.who&&who()!=='maca') set.who=who();
   w.sets.push(set); ui.fresh=w.sets.length-1; const i=ui.fresh;
   if(!save()){w.sets.pop();ui.fresh=null;return false}
   ui.undo={op:'remove',date:w.date,index:i,set:copySet(set)};
@@ -967,12 +1625,13 @@ function replaceSet(w,index,set){
 
 // ---------- Vistas ----------
 const monday=iso=>{const d=D(iso);d.setDate(d.getDate()-((d.getDay()+6)%7));return d.toLocaleDateString('sv')};
-const lastSess=key=>db.workouts.filter(w=>key==='claudia'?w.sets.some(s=>s.who==='claudia'):w.sess===key&&w.sets.some(s=>(s.who||'maca')==='maca')).at(-1)?.date;
+const lastSess=key=>db.workouts.filter(w=>key==='claudia'?w.sets.some(s=>s.who==='claudia'):w[sessionField()]===key&&w.sets.some(owns)).at(-1)?.date;
+function legRestOK(){const dates=activeKeys().filter(k=>PLAN[k].legs).map(lastSess).filter(d=>d&&d<todayISO()).sort();return !dates.length||daysBetween(dates.at(-1),todayISO())>=3}
 function suggested(){
   const mon=monday(todayISO()),dow=D(todayISO()).getDay();
-  const fixed=Object.keys(PLAN).find(k=>PLAN[k].dow===dow);
-  if(fixed&&!(lastSess(fixed)>=mon)) return fixed;
-  return PRIO.find(k=>!(lastSess(k)>=mon))||null;
+  const fixed=activeKeys().find(k=>PLAN[k].dow===dow);
+  if(fixed&&!(lastSess(fixed)>=mon)&&(!PLAN[fixed].legs||legRestOK())) return fixed;
+  return null;
 }
 function tickFace(id,val,kg){
   const sub=kg!=null?`${kg} kg`:'';
@@ -998,32 +1657,33 @@ function ticksFor(id,v,n,sets){
 function vPlan(sets){
   const k=sessKey(),w=todayW();
   if(!k){
-    const mon=monday(todayISO()),sg=suggested(),dow=D(todayISO()).getDay(),rest=!Object.values(PLAN).some(p=>p.dow===dow);
+    const mon=monday(todayISO()),sg=suggested(),dow=D(todayISO()).getDay(),rest=!activeKeys().some(k=>PLAN[k].dow===dow);
     return `<section class="card group plan has-climber">${CLAY('dominada','Personaje en dominada','climber')}
-      <p class="eyebrow">Elige la sesión</p><h2>${rest?(dow===6?'Hoy toca descanso o escalada':'Hoy toca descanso'):'¿Qué entrenas hoy?'}</h2>
-      <div class="sess-grid">${Object.entries(PLAN).filter(([,p])=>p.dow>=0).map(([key,p])=>{const l=lastSess(key),wk=l&&l>=mon;
+      <p class="eyebrow">Elige la sesión</p><h2>${rest?(isElias()&&[2,5].includes(dow)?'Hoy toca tu clase':'Hoy toca descanso'):'¿Qué entrenas hoy?'}</h2>
+      <div class="sess-grid">${Object.entries(PLAN).filter(([key])=>activeKeys().includes(key)).map(([key,p])=>{const l=lastSess(key),wk=l&&l>=mon;
         return `<button type="button" class="sess-btn${wk?' wk':''}${key===sg?' sg':''}" data-act="sess" data-v="${key}"><b>${esc(p.name)}</b><small>${DIAL[p.dow]} · ${p.mins} min</small>
           <em>${wk?`${ic('check')}Hecha esta semana`:key===sg?(p.dow===dow?'Toca hoy':'La siguiente en prioridad'):l?`Última: ${fShort(l)}`:'Aún sin hacer'}</em></button>`}).join('')}</div>
-      <p class="warm">Si un día se cae, el orden de prioridad es Día 1, Día 2, Día 4, Día 3. Escalada: jueves ligera (técnica) y sábado, el mejor día. La kettlebell, solo dentro del día 2 y del día 3.</p></section>`;
+      <p class="warm">V5 · piernas lunes y jueves (72 h de separación); calistenia de Maca martes y viernes. Tope de 60 min por sesión.</p></section>`;
   }
   const p=PLAN[k],items=planItems(k,w);let blk=null;
   const cw=cicloWeek();
-  const canKettle=k==='d2'||k==='d3';
-  const onK=kettleOn(k);
-  return `<section class="card group plan has-climber">${CLAY('dominada','Personaje en dominada','climber')}
+    return `<section class="card group plan has-climber">${CLAY('dominada','Personaje en dominada','climber')}
     <div class="plan-h"><div><p class="eyebrow">${k==='claudia'?'Su sesión':'Sesión de hoy'} · ${p.mins} min</p><h2>${esc(dayTitle(k))}</h2></div>
       <div class="plan-actions">${k==='claudia'?'':`<button type="button" class="mini" data-act="sess" data-v="">Cambiar</button>`}</div></div>
     ${k==='claudia'?wristBox():''}
-    ${canKettle?`<div class="mode-t" role="group" aria-label="Opción kettlebell en este día"><button type="button" data-act="kettle" data-v="0" aria-pressed="${!onK}">Como el plan</button><button type="button" data-act="kettle" data-v="1" aria-pressed="${onK}">Con kettlebell</button></div><p class="warm">Solo en este día. Los otros días siguen como los escribió tu amiga.</p>`:''}
-    ${k==='d1'?`<p class="cycle num">Semana ${cw} de 5 · ${CICLO_TXT[cw-1]}</p>`:''}
-    ${p.climb?`<button type="button" class="climb-t" data-act="climb" aria-pressed="${!!w?.climb}">${w?.climb?ic('check'):''}Escalo hoy: solo bloques B y D</button>`:''}
+    ${!isClaudia()?`<p class="cycle num">Semana ${cw} de 4 · ${CICLO_TXT[cw-1]}</p>`:''}
+    ${PLAN[k].legs&&!legRestOK()?'<p class="warm">Comprueba que hayan pasado 72 h entre sesiones de piernas.</p>':''}
+    ${k==='v5d1'?`<div class="mode-t" role="group" aria-label="Variante del RDL"><button type="button" data-act="rdl" data-v="0" aria-pressed="${!db.v5RdlAssist}">RDL bilateral</button><button type="button" data-act="rdl" data-v="1" aria-pressed="${!!db.v5RdlAssist}">RDL a una pierna asistido</button></div><p class="warm">Si solo está aprobado el RDL asistido, elige esa opción.</p>`:''}
+    ${who()==='maca'?'<p class="warm">Sin pike push up ni abdominales con flexión de columna. Si aparece dolor en sacro o cuello (no agujetas), para el ejercicio.</p>':''}
+    ${!isClaudia()?`<details class="warm"><summary>Progresiones v5</summary><p>Al completar todas las series en el tope de reps, con buena técnica y sin dolor, subir la carga mínima disponible. Si no se puede subir: bajada de 3–4 segundos, pausa de 2 segundos o una pierna según el ejercicio.</p><p>${isElias()?'Búlgara: subir la carga antes de reps. Isométricos: añadir 5 segundos por semana hasta 30, después carga.':'Dominada: bajar la asistencia. Push up inclinado: 40 → 30 → 20 cm. Plancha: banco → escalón → suelo. Hip thrust: subir de 5 en 5 tras 3 × 12 con 2 RIR. Curl femoral, remos y press: subir al completar el objetivo. Kettlebell: subir solo con técnica limpia.'}</p><p>Semana 4: descarga, mitad de las series de fuerza.</p><a href="https://github.com/Macarenavega/barra/blob/main/Rutina_v5_Piernas_y_Calistenia.md" target="_blank" rel="noopener">Ver rutina original</a></details>`:''}
+
     <ol class="plan-list">${items.map(([id,v,n0,reps,rest,note,b])=>{
       const e=EXM[id]; if(!e) return '';
       const d=dose(id); const n=d?d.sets:n0;
       const done=sets.filter(s=>owns(s)&&s.ex===id).length;
       const pf=prefill(id,v);
       const head=b&&b!==blk?`<li class="blk">${blk=b}</li>`:'';
-      const cap=done<n&&e.load&&pf.kg==null?'<span class="tick-kg">Falta el peso: toca el nombre</span>':'';
+      const cap=done<n&&e.load&&(!e.optionalLoad||id==='v5pant1'&&isElias())&&pf.kg==null?'<span class="tick-kg">Falta el peso: toca el nombre</span>':'';
       const how=!!e.teach;
       const presc=`<b>${esc(e.name)}</b><small class="num">${n} × ${esc(String(reps))}${e.vars.length>1?` · ${esc(e.vars[v]||'')}`:''}${e.kg!=null?` · ${e.kg} kg`:''}${rest?` · ${restTxt(rest)}`:''}</small>${note?`<em>${esc(note)}</em>`:''}${how?'<em class="how">Toca el dibujo: cómo se hace</em>':''}`;
       const row=how
@@ -1033,7 +1693,7 @@ function vPlan(sets){
         <div class="ticks" role="group" aria-label="Series de ${esc(e.name)}">${ticksFor(id,v,n,sets)}</div>${cap}</li>`;
     }).join('')}</ol>
     <p class="warm">${k==='claudia'?'Toca el recuadro para el tilde y otra vez para quitarlo. El dibujo explica el ejercicio. El nombre cambia la cantidad.':'Cada recuadro es una serie, de la primera a la última. Tócalo para poner el tilde con esa cantidad; tócalo otra vez para quitarlo. Si la cantidad es otra, toca el nombre.'}</p>
-    ${k==='claudia'?'':`<p class="warm">Hipopresivos en ayunas al levantarte. Estiramientos largos después de la fuerza, no antes.</p>`}${gifCredit()}</section>`;
+    ${who()==='maca'?`<p class="warm">Rutina v5: subir carga solo al completar el tope de reps con técnica limpia y sin dolor.</p>`:''}${gifCredit()}</section>`;
 }
 const HIPO=['Brazos hacia atrás, pecho abierto, crecer hacia el techo','Brazos delante de la cara, escápulas separadas, tronco apenas inclinado',
   'Brazos por encima de la cabeza, algo adelantados, al ancho de hombros','Tronco inclinado, manos sobre las rodillas, hombros lejos de las orejas'];
@@ -1076,11 +1736,11 @@ function vHoy(){
   const nEnt=db.workouts.filter(x=>x.date<=todayISO()&&x.sets.some(owns)).length+(mine.length?0:1);
   const sess=sessKey();
   const rest=gap>1?`<div><b>${gap}</b><span>días sin entrenar</span></div>`:gap===1?`<div><b>ayer</b><span>entrenaste</span></div>`:'';
-  let h=`<section class="head${sess?' head-work':''}"><p class="eyebrow">${isClaudia()?'Claudia':'Maca'} · entreno ${nEnt} · ${fLong(todayISO())}</p><h1 class="display">Hoy</h1>
+  let h=`<section class="head${sess?' head-work':''}"><p class="eyebrow">${personName()} · entreno ${nEnt} · ${fLong(todayISO())}</p><h1 class="display">Hoy</h1>
     <div class="kpis num"><div><b>${mine.length}</b><span>series</span></div><div><b>${ids.length}</b><span>ejercicios</span></div>${rest}${CLAY('sentado','Personaje sentado','sitter')}</div></section>`;
   h+=vPlan(all);
-  if(sess) h+=loggedCards(all)+(isClaudia()?'':vHipo());
-  else h+=vHipo()+loggedCards(all);
+  if(sess) h+=loggedCards(all)+(who()==='maca'?vHipo():'');
+  else h+=(who()==='maca'?vHipo():'')+loggedCards(all);
   if(ui.undo?.op==='replacdb') h+=`<button type="button" class="ghost" data-act="undo">Deshacer el borrado</button>`;
   h+=`<section class="card note"><label for="note">${I3('notebook')}Notas del entreno</label><textarea id="note" rows="2" placeholder="Cómo te has sentido, si algo molesta…">${esc(noteOf(w))}</textarea></section>`;
   ui.fresh=null;
@@ -1089,7 +1749,7 @@ function vHoy(){
 const metaTags=e=>[e.type==='time'?'Isométrico · segundos':e.type==='min'?'Minutos':'Repeticiones',e.load&&'Con peso',e.side&&'Por lado'].filter(Boolean);
 function vEjercicios(){
   const hid=hiddenIds(),act=EX.filter(e=>!e.old&&!hid.has(e.id));
-  const eye=isClaudia()?'Rutina de Claudia · la muñeca, recta':`${act.length} ejercicios de la semana tipo v4`;
+  const eye=isClaudia()?'Rutina de Claudia · la muñeca, recta':`${act.length} ejercicios de la semana tipo v5`;
   return `<section class="head"><p class="eyebrow">${eye}</p><h1 class="display">Ejercicios</h1></section>
   ${isClaudia()?`<section class="card">${wristBox()}</section>`:''}
   <section class="grid">${act.map(e=>{const lf=lastFor(e.id,'9999'),b=lf&&best(lf.sets);return `<button type="button" class="card ex-card" data-act="ex" data-ex="${e.id}">
@@ -1099,7 +1759,7 @@ function vEjercicio(){
   const e=EXM[ui.ex]; if(!e){ui.view='ejercicios';return vEjercicios()}
   const cv=curVariant(e.id),lf=lastFor(e.id,'9999'),dv=ui.dv??cv;
   const inPlan=[];
-  Object.entries(PLAN).forEach(([key,p])=>{if((key==='claudia')!==isClaudia())return;planItems(key,null).forEach(i=>{if(i[0]===e.id) inPlan.push(`${dayTitle(key)}: ${i[2]} × ${i[3]}`)})});
+  Object.entries(PLAN).forEach(([key,p])=>{if(!activeKeys().includes(key))return;planItems(key,null).forEach(i=>{if(i[0]===e.id) inPlan.push(`${dayTitle(key)}: ${i[2]} × ${i[3]}`)})});
   const tch=e.teach;
   const xr=EXRX[e.id];
   return `<button type="button" class="back" data-act="${e.teach?'back':'tab'}" ${e.teach?'':`data-v="ejercicios"`}>${ic('back')}${e.teach?'Volver':'Ejercicios'}</button>
@@ -1182,7 +1842,7 @@ function vHistorial(){
     const mo=monday(w.date);
     if(mo!==wk){wk=mo;const n=ws.filter(x=>monday(x.date)===mo).length;h+=`<div class="week"><h2>Semana del ${D(mo).getDate()} ${MES[D(mo).getMonth()]}</h2><span>${n} ${n==1?'entreno':'entrenos'}</span></div>`}
     const ids=[...new Set(w.mine.map(s=>s.ex))],d=D(w.date);
-    const note=isClaudia()?(w.noteC||''):(w.note||'');
+    const note=noteOf(w);
     const sum=ids.filter(id=>EXM[id]).map(id=>`<strong>${esc(EXM[id].name)}</strong> ${setsLine(w.mine.filter(s=>s.ex===id))}`).join(' · ');
     h+=`<details class="card hist" ${ui.histOpen===w.date?'open':''}><summary><span class="dd num"><b>${d.getDate()}</b><span>${DIA[d.getDay()]}</span></span>
       <span class="sum num">${sum}${note?`<em>${esc(note)}</em>`:''}</span><span class="count num">${w.mine.length} series</span></summary>
@@ -1207,7 +1867,7 @@ function render(opts={}){
     .map(([k,l])=>`<button type="button" class="tab" data-act="tab" data-v="${k}" ${k===tab?'aria-current="page"':''}>${ic(k)}${l}</button>`).join('');
   document.getElementById('fabWrap').hidden=!(ui.view==='hoy'&&sessKey());
   const whoEl=document.getElementById('who');
-  if(whoEl) whoEl.innerHTML=`<button type="button" data-act="who" data-v="maca" aria-pressed="${!isClaudia()}">Maca</button><button type="button" data-act="who" data-v="claudia" aria-pressed="${isClaudia()}">Claudia</button>`;
+  if(whoEl) whoEl.innerHTML=Object.entries({maca:"Maca",elias:"Elias",claudia:"Claudia"}).map(([k,name])=>`<button type="button" data-act="who" data-v="${k}" aria-pressed="${who()===k}">${name}</button>`).join("");
   document.getElementById('topDate').textContent=fShort(todayISO());
   const chip2=document.querySelector('#view .chips');
   if(chip2){
@@ -1245,7 +1905,7 @@ function prefill(id,pv){
   const w=todayW(), t=w&&w.sets.filter(s=>owns(s)&&s.ex===id&&(pv==null||s.v===pv)).at(-1);
   if(t) return {v:t.v||0,val:clampVal(t.val),kg:t.kg??null};
   const lf=lastFor(id), b=lf&&best(lf.sets), planned=dose(id);
-  if(b) return {v:pv??b.v??0,val:clampVal(b.val),kg:b.kg??null};
+  if(b&&(pv==null||b.v===pv||!e.load)) return {v:pv??b.v??0,val:clampVal(b.val),kg:b.kg??null};
   const fallback=planned&&planned.target!=null?planned.target:(e&&DEF[e.type])||10;
   const kg0=e&&e.load&&e.kg!=null?e.kg:null;
   return {v:pv??0,val:clampVal(fallback),kg:kg0};
@@ -1260,7 +1920,7 @@ function openSheet(id,edit,pv,date){
   }else{
     const tw=todayW();
     const ownLast=tw&&[...tw.sets].reverse().find(owns);
-    id=id||(ownLast&&ownLast.ex)||(sessKey()&&planItems(sessKey(),tw)[0]?.[0])||EX.find(x=>!x.old&&(isClaudia()?x.claudia:!x.claudia&&!x.esp))?.id;
+    id=id||(ownLast&&ownLast.ex)||(sessKey()&&planItems(sessKey(),tw)[0]?.[0])||[...activeIds()][0];
     if(!id||!EXM[id]) return;
     if(pv==null){const pi=planItem(id);if(pi)pv=pi[1]}
     ui.sheet={date:todayISO(),ex:id,...prefill(id,pv),rpe:null,edit:null};
@@ -1365,7 +2025,10 @@ function progMsg(id){
   if(mine.length<d.sets||!mine.every(s=>s.val>=d.top)) return null;
   const kg=Math.max(0,...mine.map(s=>s.kg||0));
   if(e.cap&&kg>=e.cap) return 'Estás en el máximo del equipo: bajada de 3-4", pausa de 2", a una pierna o más reps';
-  return e.load?'Todas en el tope: la próxima vez, sube la carga mínima':'Todas en el tope: toca la siguiente progresión';
+  if(id==='v5domBanda') return 'Todas en el tope: si la técnica es buena y no hay dolor, reduce asistencia';
+  if(id==='pushInc') return 'Todas en el tope: si la técnica es buena y no hay dolor, baja la altura';
+  if(e.mob)return null;
+  return e.load?'Todas en el tope: si la técnica es buena y no hay dolor, sube la carga según el plan':'Todas en el tope: revisa la progresión del plan';
 }
 function finishToday(ex,edited){
   const w=todayW(); if(!w) return;
@@ -1415,16 +2078,17 @@ document.addEventListener('click',ev=>{
     case 'pex': ui.pex=el.dataset.ex; ui.pt=null; render(); break;
     case 'pt': ui.pt=+el.dataset.i; render(); break;
     case 'dv': ui.dv=+el.dataset.v; render(); break;
-    case 'sess':{const w=ensureToday();w.sess=el.dataset.v||null;if(!save())break;render({top:true});break}
-    case 'who':{const next=el.dataset.v==='claudia'?'claudia':'maca';if(who()===next)break;const prev=db.who;db.who=next;if(!save()){db.who=prev;break}ui.view='hoy';render({top:true});break}
-    case 'kettle':{const k=sessKey();if(k!=='d2'&&k!=='d3')break;db.kettle=db.kettle||{};const prev=db.kettle[k]?1:0;db.kettle[k]=el.dataset.v==='1'?1:0;if(!save()){db.kettle[k]=prev;break}render();toast(db.kettle[k]?'Kettlebell en este día':'Este día, como el plan');break}
+    case 'sess':{const k=el.dataset.v||null;if(k&&!activeKeys().includes(k))break;const w=ensureToday();w[sessionField()]=k;if(k&&!db.v5Start)db.v5Start=monday(todayISO());if(!save())break;render({top:true});break}
+    case 'who':{const next=['maca','elias','claudia'].includes(el.dataset.v)?el.dataset.v:'maca';if(who()===next)break;const prev=db.who;db.who=next;if(!save()){db.who=prev;break}ui.view='hoy';ui.pex=[...activeIds()][0];ui.pt=null;render({top:true});break}
+    case 'rdl':{const prev=db.v5RdlAssist;db.v5RdlAssist=el.dataset.v==='1';if(!save()){db.v5RdlAssist=prev;break}render();break}
+
     case 'back': history.back(); break;
     case 'untick':{const w=todayW();if(!w||!removeSet(w,+el.dataset.i))break;render();toast('Serie desmarcada',4000,true);break}
     case 'quick':{
       const id=el.dataset.ex, e=EXM[id]; if(!e) break;
       const pv=el.dataset.v!=null&&el.dataset.v!==''?+el.dataset.v:null;
       const pf=prefill(id,pv);
-      if(e.load&&pf.kg==null){openSheet(id,null,pv);toast('Falta el peso de esta serie');break}
+      if(e.load&&(!e.optionalLoad||id==='v5pant1'&&isElias())&&pf.kg==null){openSheet(id,null,pv);toast('Falta el peso de esta serie');break}
       if(!(pf.val>0)){openSheet(id,null,pv);break}
       const w=ensureToday();
       const set={ex:id,v:pf.v,val:clampVal(pf.val),kg:clampKg(pf.kg),rpe:null};
@@ -1433,7 +2097,7 @@ document.addEventListener('click',ev=>{
       render(); if(d&&n===d.sets) cheer();
       toast(pm||`Serie ${n} de ${e.name.toLowerCase()}: ${set.val} ${unit(id,set.val)}${set.kg?` · ${set.kg} kg`:''}`,pm?4200:2200,true);
       break}
-    case 'climb':{const w=ensureToday();w.climb=!w.climb;if(!save())break;render();break}
+
     case 'hipo':{db.hipo=db.hipo||[];const t=todayISO(),i=db.hipo.indexOf(t);
       if(i<0){db.hipo.push(t);if(!save()){db.hipo.pop();break}cheer();toast('Hipopresivos hechos')}
       else{db.hipo.splice(i,1);if(!save()){db.hipo.splice(i,0,t);break}toast('Hipopresivos desmarcados')}
@@ -1503,7 +2167,7 @@ document.addEventListener('input',ev=>{
     const k=parseFloat(raw);
     if(Number.isFinite(k)) ui.sheet.kg=clampKg(k);
   }
-  if(ev.target.id==='note'){const w=ensureToday();if(isClaudia())w.noteC=ev.target.value;else w.note=ev.target.value;save()}
+  if(ev.target.id==='note'){const w=ensureToday();w[noteField()]=ev.target.value;save()}
 });
 document.addEventListener('focusout',ev=>{
   if(ev.target.id==='kg'&&ui.sheet){ui.sheet.kg=clampKg(ui.sheet.kg);ev.target.value=ui.sheet.kg??''}
