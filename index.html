@@ -98,10 +98,13 @@ h2{margin:0;font-family:var(--f-display);font-weight:600;font-size:22px;color:va
 .primary{width:100%;height:56px;border-radius:999px;background:var(--accent-dark);color:var(--accent-ink);font-weight:800;font-size:19px;display:flex;align-items:center;justify-content:center;gap:8px;
   box-shadow:0 10px 22px -8px rgba(91,122,78,.65)}
 .primary:active{transform:scale(.985)}
-.tabs{display:grid;grid-template-columns:repeat(4,1fr);background:var(--surface);box-shadow:0 -8px 24px -12px rgba(110,90,55,.18);border-radius:24px 24px 0 0;pointer-events:auto;
+.tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:var(--surface);box-shadow:0 -8px 24px -12px rgba(110,90,55,.18);border-radius:24px 24px 0 0;pointer-events:auto;
   padding:8px max(8px,env(safe-area-inset-right,0px)) calc(8px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px))}
 .tab{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 0;font-size:12px;font-weight:700;color:var(--muted);border-radius:999px}
 .tab[aria-current="page"]{color:var(--accent-dark)}
+@media(max-width:350px){.tab{font-size:10px}}
+.pl.arg-item{grid-template-columns:minmax(0,1fr) 24px;text-align:left}.arg-item>.ic{color:var(--accent-dark)}
+.arg-weeks{display:flex;width:100%}.arg-weeks button{flex:1;min-width:0;padding:8px 4px}
 .tab .fill{fill:currentColor;fill-opacity:0;stroke:none}
 .tab[aria-current="page"] .fill{fill-opacity:.25}
 
@@ -405,6 +408,7 @@ const ICON={
   hoy:'<rect class="fill" x="5" y="6" width="4" height="12" rx="1.2"/><rect class="fill" x="15" y="6" width="4" height="12" rx="1.2"/><path d="M2.5 10v4M21.5 10v4M9 12h6"/><rect x="5" y="6" width="4" height="12" rx="1.2"/><rect x="15" y="6" width="4" height="12" rx="1.2"/>',
   ejercicios:'<rect class="fill" x="4" y="4" width="7" height="7" rx="2"/><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>',
   progreso:'<path class="fill" d="M3 18l6-6 4 3 8-8v13H3z"/><path d="M3 18l6-6 4 3 8-8"/><path d="M15 7h6v6"/>',
+  argentina:'<rect class="fill" x="3" y="5" width="18" height="14" rx="2"/><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18M3 15h18"/><circle cx="12" cy="12" r="1.5"/>',
   historial:'<rect class="fill" x="3.5" y="5" width="17" height="5" rx="1"/><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
   plus:'<path d="M12 5v14M5 12h14"/>', minus:'<path d="M5 12h14"/>', back:'<path d="M15 5l-7 7 7 7"/>',
   check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>', arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>',
@@ -557,6 +561,12 @@ EX.push({"id":"v5sentIsq","name":"Sentadilla profunda a isquios con peso","type"
 EX.push({"id":"v5rocks","name":"Squat rocks con peso","type":"reps","muscles":"Cadera · tobillo","cue":"Peso liviano al pecho.","vars":["Peso al pecho"],"mob":1,"load":true,"optionalLoad":true});
 EX.push({"id":"v5cosaca","name":"Sentadilla profunda a cosaca con peso","type":"reps","muscles":"Cadera · aductores","cue":"Peso liviano al pecho.","vars":["Peso al pecho"],"mob":1,"side":true,"load":true,"optionalLoad":true});
 EX.push({id:'v5rocks0',name:'Squat rocks sin peso',type:'reps',mob:1,muscles:'Cadera · tobillo',cue:'Balanceos en sentadilla, sin peso.',vars:['Sin peso']});
+// Rutina Argentina: registros propios, sin cambiar el plan v5.
+const ARG_MOB=[["argShinbox",0,1,"8 por lado",0,"","Shinbox, rotación interna a externa"],["argIsquios",0,1,"10",0,"","Sentadilla profunda a estiramiento de isquios"],["argMariposa",0,1,"8 por lado",0,"","Elevaciones de pierna en mariposa"],["argRocks",0,1,"10",0,"","Balanceos en sentadilla (squat rocks)"],["argRotacion",0,1,"30\" por lado",0,"","Zancada con rotación"]];
+const ARG_DAYS=[{"name":"Piernas A","dow":1,"mins":50,"items":[["argSentadilla",0,3,"12-15",60,"Sin apoyo. Con mochila al pecho si es muy fácil","Sentadilla con pausa de 2\" abajo"],["argBulgara",0,3,"8-10 por pierna",90,"Mano en pared para el equilibrio","Sentadilla búlgara, pie trasero en silla"],["argPuente1",0,3,"8-12 por pierna",60,"Pausa de 2\" arriba, cadera nivelada","Puente de glúteo a una pierna"],["argRdl",0,3,"8 por pierna",60,"Espalda neutra, bajar solo hasta donde la espalda lo permita","Peso muerto rumano a una pierna, mano en pared"],["argPant1",0,4,"12-15 por pierna",45,"Pausa de 1\" arriba","Pantorrilla a una pierna en escalón"],["argPared",0,2,"30\"",45,"Rodillas a 90°","Sentadilla isométrica contra la pared"]]},{"name":"Calistenia A","dow":2,"mins":45,"items":[["argPushInc",0,3,"8-12",90,"Cuanto más alto el apoyo, más fácil","Push up inclinado, manos en mesa o silla firme"],["argPushCerrado",0,2,"8-10",90,"Codos cerca del cuerpo","Push up cerrado inclinado (manos juntas)"],["argSuperman",0,3,"10",60,"Pausa de 2\" arriba, mirada al piso","Superman con brazos en W"],["argPlancha",0,3,"20-40\"",60,"Cuerpo en línea","Plancha inclinada, manos en silla o banco"],["argDeadBug",0,3,"12 por lado",60,"Lento, zona lumbar apoyada en el piso","Dead bug"],["argBirdDog",0,2,"8 por lado",60,"Pausa de 2\" con brazo y pierna extendidos","Bird dog"]]},{"name":"Piernas B","dow":4,"mins":48,"items":[["argStep",0,3,"10 por pierna",90,"Subir con el talón, bajada de 3\"","Step-up en escalón"],["argZancada",0,3,"10 por pierna",90,"Tronco erguido","Zancada estática con apoyo de silla"],["argSumo",0,3,"12-15",60,"Rodillas hacia los pies","Sentadilla sumo con pausa de 2\" abajo"],["argPuenteSilla",0,3,"12-15",60,"Pausa de 2\" arriba","Puente de glúteo con pies sobre una silla"],["argCurl",0,3,"8-10",60,"En piso liso. Sin piso liso: puente de glúteo isométrico 3 x 20-30\"","Curl de isquios deslizando los talones sobre una toalla"],["argPant",0,3,"20",45,"Con apoyo de pared. A una pierna cuando salgan fáciles","Pantorrilla de pie"]]},{"name":"Calistenia B","dow":5,"mins":42,"items":[["argPushRod",0,3,"8-12",90,"Bajada de 3\"","Push up de rodillas"],["argPushPausa",0,2,"8",90,"Manos en silla firme","Push up inclinado con pausa de 1\" abajo"],["argSuperman",0,3,"10",60,"Pausa de 2\" arriba","Superman con brazos en W"],["argPlancha",0,3,"20-40\"",60,"","Plancha inclinada"],["argDeadBug",0,3,"12 por lado",60,"","Dead bug"],["argBirdDog",0,2,"8 por lado",60,"","Bird dog"]]}];
+const ARG_CURL_ALT=["argCurlIso",0,3,"20-30\"",60,"Alternativa si no hay piso liso","Puente de glúteo isométrico"];
+const ARG_WEEK=["Series y reps como están. Dejar 2-3 repeticiones en reserva","Sumar 2 repeticiones por serie o pasar la pausa a 3\". En sentadilla, búlgara y puente a una pierna, sumar 1 serie","Bajada lenta de 3\" en todos los ejercicios de piernas y de empuje. Dejar 1-2 repeticiones en reserva"];
+EX.push(...[{"id":"argShinbox","name":"Argentina · Shinbox, rotación interna a externa","type":"reps","side":true,"mob":1,"cue":"Rango cómodo, sin forzar.","vars":["Normal"]},{"id":"argIsquios","name":"Argentina · Sentadilla profunda a estiramiento de isquios","type":"reps","side":false,"mob":1,"cue":"Rango cómodo, sin forzar.","vars":["Normal"]},{"id":"argMariposa","name":"Argentina · Elevaciones de pierna en mariposa","type":"reps","side":true,"mob":1,"cue":"Rango cómodo, sin forzar.","vars":["Normal"]},{"id":"argRocks","name":"Argentina · Balanceos en sentadilla (squat rocks)","type":"reps","side":false,"mob":1,"cue":"Rango cómodo, sin forzar.","vars":["Normal"]},{"id":"argRotacion","name":"Argentina · Zancada con rotación","type":"time","side":true,"mob":1,"cue":"Rango cómodo, sin forzar.","vars":["Normal"]},{"id":"argSentadilla","name":"Argentina · Sentadilla con pausa de 2\" abajo","type":"reps","side":false,"mob":0,"cue":"Sin apoyo. Con mochila al pecho si es muy fácil","vars":["Sin peso o mochila"],"load":true,"optionalLoad":true},{"id":"argBulgara","name":"Argentina · Sentadilla búlgara, pie trasero en silla","type":"reps","side":true,"mob":0,"cue":"Mano en pared para el equilibrio","vars":["Normal"]},{"id":"argPuente1","name":"Argentina · Puente de glúteo a una pierna","type":"reps","side":true,"mob":0,"cue":"Pausa de 2\" arriba, cadera nivelada","vars":["Normal"]},{"id":"argRdl","name":"Argentina · Peso muerto rumano a una pierna, mano en pared","type":"reps","side":true,"mob":0,"cue":"Espalda neutra, bajar solo hasta donde la espalda lo permita","vars":["Normal"]},{"id":"argPant1","name":"Argentina · Pantorrilla a una pierna en escalón","type":"reps","side":true,"mob":0,"cue":"Pausa de 1\" arriba","vars":["Normal"]},{"id":"argPared","name":"Argentina · Sentadilla isométrica contra la pared","type":"time","side":false,"mob":0,"cue":"Rodillas a 90°","vars":["Normal"]},{"id":"argPushInc","name":"Argentina · Push up inclinado, manos en mesa o silla firme","type":"reps","side":false,"mob":0,"cue":"Cuanto más alto el apoyo, más fácil","vars":["Normal"]},{"id":"argPushCerrado","name":"Argentina · Push up cerrado inclinado (manos juntas)","type":"reps","side":false,"mob":0,"cue":"Codos cerca del cuerpo","vars":["Normal"]},{"id":"argSuperman","name":"Argentina · Superman con brazos en W","type":"reps","side":false,"mob":0,"cue":"Pausa de 2\" arriba, mirada al piso","vars":["Normal"]},{"id":"argPlancha","name":"Argentina · Plancha inclinada, manos en silla o banco","type":"time","side":false,"mob":0,"cue":"Cuerpo en línea","vars":["Normal"]},{"id":"argDeadBug","name":"Argentina · Dead bug","type":"reps","side":true,"mob":0,"cue":"Lento, zona lumbar apoyada en el piso","vars":["Normal"]},{"id":"argBirdDog","name":"Argentina · Bird dog","type":"reps","side":true,"mob":0,"cue":"Pausa de 2\" con brazo y pierna extendidos","vars":["Normal"]},{"id":"argStep","name":"Argentina · Step-up en escalón","type":"reps","side":true,"mob":0,"cue":"Subir con el talón, bajada de 3\"","vars":["Normal"]},{"id":"argZancada","name":"Argentina · Zancada estática con apoyo de silla","type":"reps","side":true,"mob":0,"cue":"Tronco erguido","vars":["Normal"]},{"id":"argSumo","name":"Argentina · Sentadilla sumo con pausa de 2\" abajo","type":"reps","side":false,"mob":0,"cue":"Rodillas hacia los pies","vars":["Normal"]},{"id":"argPuenteSilla","name":"Argentina · Puente de glúteo con pies sobre una silla","type":"reps","side":false,"mob":0,"cue":"Pausa de 2\" arriba","vars":["Normal"]},{"id":"argCurl","name":"Argentina · Curl de isquios deslizando los talones sobre una toalla","type":"reps","side":false,"mob":0,"cue":"En piso liso. Sin piso liso: puente de glúteo isométrico 3 x 20-30\"","vars":["Normal"]},{"id":"argPant","name":"Argentina · Pantorrilla de pie","type":"reps","side":false,"mob":0,"cue":"Con apoyo de pared. A una pierna cuando salgan fáciles","vars":["Normal"]},{"id":"argPushRod","name":"Argentina · Push up de rodillas","type":"reps","side":false,"mob":0,"cue":"Bajada de 3\"","vars":["Normal"]},{"id":"argPushPausa","name":"Argentina · Push up inclinado con pausa de 1\" abajo","type":"reps","side":false,"mob":0,"cue":"Manos en silla firme","vars":["Normal"]},{"id":"argCurlIso","name":"Argentina · Puente de glúteo isométrico","type":"time","cue":"Alternativa si no hay piso liso","vars":["Normal"]}]);
 const EXM=Object.fromEntries(EX.map(e=>[e.id,e]));
 delete EXM.goblet.cap;delete EXM.remoMancuerna.cap;
 for(const id of ["shinbox","v5sentIsq","mariposa","v5rocks","v5cosaca","zancRot","v5belt","v5bulgara","v5rdl","hipThrust","v5pantVertical","hombrosMun","v5domBanda","v5colgado","pushInc","remoPolea","pressHombro","plancha","superman","v5prensa","curlFemoral","stepUp","v5puente2","v5sentIso","v5pant1","halfSplit","paloma","sentIsq","squatRocks","cosaca","pushRod","remoMancuerna","goblet","v5remoKB","v5zancada","triceps","deadBug","v5stepUpE","puenteIso","sissy","pmr"]) if(EXM[id]) delete EXM[id].old;
@@ -1505,9 +1515,9 @@ const WRIST=[
 const wristBox=()=>`<div class="wrist"><b>Cuidar la muñeca</b><ul>${WRIST.map(t=>`<li>${esc(t)}</li>`).join('')}</ul><p>Hace seis años se rompió el radio y el cúbito. Ya está recuperada: esta sesión es para que no vuelva a molestar.</p></div>`;
 const gifCredit=()=>`<p class="credit">Animaciones de <a href="https://github.com/JahelCuadrado/ExerciseGymGifsDB" target="_blank" rel="noopener noreferrer">ExerciseGymGifsDB</a>, de Jahel Cuadrado. Ese repositorio no incluye licencia.</p>`;
 function dataCore(o){if(!o)return '';const {rev,...rest}=o;return JSON.stringify(rest)}
-const ui={view:'hoy',ex:[...activeIds()][0],pex:[...activeIds()][0],pt:null,sheet:null,fresh:null,dv:null,undo:null,wipeArm:false,histOpen:null,sy:0,opener:null};
+const ui={view:'hoy',argDay:null,ex:[...activeIds()][0],pex:[...activeIds()][0],pt:null,sheet:null,fresh:null,dv:null,undo:null,wipeArm:false,histOpen:null,sy:0,opener:null};
 const hashView=location.hash.slice(1);
-if(['hoy','ejercicios','progreso','historial'].includes(hashView)) ui.view=hashView;
+if(['hoy','ejercicios','progreso','historial','argentina'].includes(hashView)) ui.view=hashView;
 
 function save(){
   try{
@@ -1534,7 +1544,7 @@ const sessKey=()=>{
   return k;
 };
 const planItems=(k,w)=>{const p=PLAN[k];if(!p)return [];return k==='v5d1'&&db.v5RdlAssist?p.items.map(i=>i[0]==='v5rdl'?['pmr',0,i[2],'8-10 por pierna',i[4],'Con apoyo; carga según lo aprobado',i[6]]:i):p.items};
-const planItem=id=>{const k=sessKey();return k?planItems(k,todayW()).find(i=>i[0]===id)||null:null};
+const planItem=id=>{if(ui.view==='argentina')return argRows().find(i=>i[0]===id)||null;const k=sessKey();return k?planItems(k,todayW()).find(i=>i[0]===id)||null:null};
 function unit(id,n){
   const e=EXM[id]; if(!e) return '';
   const u=e.u?e.u:e.type==='time'?'s':e.type==='min'?'min':(n==1?'rep':'reps');
@@ -1588,7 +1598,7 @@ function dose(id){
   const pi=planItem(id), e=EXM[id];
   if(!pi||!e) return null;
   let sets=pi[2];
-  if(!isClaudia()&&cicloWeek()===4&&!e.mob) sets=Math.max(1,Math.ceil(sets/2));
+  if(ui.view!=='argentina'&&!isClaudia()&&cicloWeek()===4&&!e.mob) sets=Math.max(1,Math.ceil(sets/2));
   return {v:pi[1],sets,reps:pi[3],rest:pi[4],note:pi[5],block:pi[6],target:parseTarget(id,pi[3]),top:repTop(e,pi[3])};
 }
 function shortVal(id,val){
@@ -1854,16 +1864,38 @@ function vHistorial(){
     <button type="button" class="wipe${ui.wipeArm?' armed':''}" data-act="wipe" id="wipe">${ui.wipeArm?'Toca otra vez para borrarlo todo':'Borrar todos los datos y empezar de cero'}</button>`;
 }
 
+function argWeek(){return [1,2,3].includes(db.argWeek)?db.argWeek:1}
+function argDay(){return ui.argDay===null?ARG_DAYS.findIndex(d=>d.dow===D(todayISO()).getDay()):ui.argDay}
+function argRows(){const day=ARG_DAYS[argDay()];if(!day||who()!=='maca')return [];return [...ARG_MOB,...day.items.map(i=>{
+ let row=i.slice(); if(row[0]==='argCurl'&&db.argNoSmooth)row=ARG_CURL_ALT.slice();
+ if(argWeek()===2&&['argSentadilla','argBulgara','argPuente1'].includes(row[0]))row[2]++;
+ if(row[0]==='argPlancha'&&argWeek()>1)row[3]=`${20+5*(argWeek()-1)}-40"`;
+ return row;
+})]}
+function vArgentina(){
+ const head=`<section class="head"><p class="eyebrow">Maca · 3 semanas · sin máquinas ni pesos</p><h1 class="display">Argentina 🇦🇷</h1></section>`;
+ if(who()!=='maca') return head+`<section class="card"><p>Esta rutina es de Maca.</p><button type="button" class="mini" data-act="who" data-v="maca">Cambiar a Maca</button></section>`;
+ const k=argDay(),day=ARG_DAYS[k],week=argWeek(),all=todayW()?.sets||[];
+ const routine=argRows();
+ const renderRows=rs=>`<ol class="plan-list">${rs.map(([id,v,n,reps,rest,note,name])=>{
+   const done=all.filter(s=>owns(s)&&s.ex===id).length;
+   return `<li class="pl-row${done>=n?' done':''}"><button type="button" class="pl arg-item" data-act="add" data-ex="${id}" data-v="${v}"><span class="pl-t"><b>${esc(name)}</b><small class="num">${n} × ${esc(reps)}${rest?` · descanso ${restTxt(rest)}`:''}</small>${note?`<em>${esc(note)}</em>`:''}</span>${ic('plus')}</button><div class="ticks" role="group" aria-label="Series de ${esc(name)}">${ticksFor(id,v,n,all)}</div></li>`;
+ }).join('')}</ol>`;
+ return head+`<section class="card group"><h2>Plan de 4 días</h2><p class="warm">2 de piernas y 2 de calistenia · máximo 60 min por sesión.</p><div class="sess-grid">${ARG_DAYS.map((d,i)=>`<button type="button" class="sess-btn${k===i?' sg':''}" data-act="arg-day" data-v="${i}" aria-pressed="${k===i}"><b>Día ${i+1} · ${esc(d.name)}</b><small>${DIAL[d.dow]} · ~${d.mins} min</small>${d.dow===D(todayISO()).getDay()?'<em>Toca hoy</em>':''}</button>`).join('')}</div><p class="warm">Miércoles: descanso o caminata 20'. Sábado y domingo: descanso, caminata ligera opcional.</p><p class="warm">Esterilla, pared, silla firme o banco y escalón. Opcional: mochila con libros (carga mínima) y toalla.</p><p class="warm">Sin pike push up ni abdominales con flexión de columna. Si aparece dolor en sacro o cuello (no agujetas), para el ejercicio.</p></section>
+ <section class="card group"><h2>Progresión</h2><div class="mode-t arg-weeks" role="group" aria-label="Semana de Argentina">${[1,2,3].map(w=>`<button type="button" data-act="arg-week" data-v="${w}" aria-pressed="${w===week}">Semana ${w}</button>`).join('')}</div><p class="warm">${esc(ARG_WEEK[week-1])}.</p><details class="warm"><summary>Progresión de las 3 semanas</summary>${ARG_WEEK.map((t,i)=>`<p><b>Semana ${i+1}:</b> ${esc(t)}.</p>`).join('')}<p>Calistenia: push up inclinado a 30 cm de altura cuando salgan 3 × 12 en la semana 2 o 3. Plancha: sumar 5 segundos por semana hasta 40.</p><p>Pasar de nivel solo si todas las series salen con buena técnica y sin dolor.</p></details></section>
+ ${day?`<section class="card group"><p class="eyebrow">Todos los días · ~5 min</p><h2>Movilidad previa</h2><p class="warm">Rango cómodo, sin forzar. 1 ronda.</p>${renderRows(routine.slice(0,ARG_MOB.length))}</section><section class="card group plan"><p class="eyebrow">Día ${k+1} · ${DIAL[day.dow]} · ~${day.mins} min</p><h2>${esc(day.name)}</h2>${k===2?`<div class="mode-t" role="group" aria-label="Alternativa de isquios"><button type="button" data-act="arg-curl" data-v="0" aria-pressed="${!db.argNoSmooth}">Con piso liso</button><button type="button" data-act="arg-curl" data-v="1" aria-pressed="${!!db.argNoSmooth}">Sin piso liso</button></div>`:''}${renderRows(routine.slice(ARG_MOB.length))}<p class="warm">Toca un recuadro para registrar o desmarcar una serie. Toca el ejercicio para ajustar repeticiones, tiempo o esfuerzo. Tus series se guardan en Historial y Progreso.</p></section><section class="card note"><label for="note">Notas del entreno</label><textarea id="note" rows="2" placeholder="Cómo te has sentido, si algo molesta…">${esc(noteOf(todayW()))}</textarea></section>`:`<section class="card empty"><b>Hoy toca descanso</b><p>Si necesitas cambiar el día, selecciona una sesión arriba.</p></section>`}
+ <section class="card"><a href="https://github.com/Macarenavega/barra/blob/main/Rutina_v5_Argentina.md" target="_blank" rel="noopener">Ver rutina original</a></section>`;
+}
 function render(opts={}){
   const y=opts.top?0:(window.scrollY||0);
   const chip=document.querySelector('#view .chips');
   const cs=chip?chip.scrollLeft:0;
   const tab=ui.view==='ex'?'ejercicios':ui.view;
   let html;
-  try{html=({hoy:vHoy,ejercicios:vEjercicios,ex:vEjercicio,progreso:vProgreso,historial:vHistorial})[ui.view]()}
+  try{html=({hoy:vHoy,ejercicios:vEjercicios,ex:vEjercicio,progreso:vProgreso,historial:vHistorial,argentina:vArgentina})[ui.view]()}
   catch(err){console.error(err);html=`<section class="card"><h2>Algo ha fallado al mostrar esta pantalla</h2><p class="warm">${esc(err.message)}</p><button type="button" class="mini" data-act="tab" data-v="hoy">Volver a hoy</button></section>`}
   document.getElementById('view').innerHTML=html;
-  document.getElementById('tabs').innerHTML=[['hoy','Hoy'],['ejercicios','Ejercicios'],['progreso','Progreso'],['historial','Historial']]
+  document.getElementById('tabs').innerHTML=[['hoy','Hoy'],['ejercicios','Ejercicios'],['progreso','Progreso'],['historial','Historial'],['argentina','Argentina']]
     .map(([k,l])=>`<button type="button" class="tab" data-act="tab" data-v="${k}" ${k===tab?'aria-current="page"':''}>${ic(k)}${l}</button>`).join('');
   document.getElementById('fabWrap').hidden=!(ui.view==='hoy'&&sessKey());
   const whoEl=document.getElementById('who');
@@ -1948,9 +1980,9 @@ function renderSheet(opts={}){
   const prevChip=opts.preserve?panel.querySelector('.chips')?.scrollLeft||0:0;
   const w=todayW(), lf=lastFor(S.ex), past=S.date!==todayISO(), time=e.type==='time';
   const d=past?null:dose(S.ex);
-  const sess=sessKey()?planItems(sessKey(),w).map(i=>i[0]):[];
+  const sess=ui.view==='argentina'?argRows().map(i=>i[0]):sessKey()?planItems(sessKey(),w).map(i=>i[0]):[];
   const hid=hiddenIds(), logged=w?w.sets.filter(owns).map(s=>s.ex):[];
-  const order=[...new Set([...sess,...logged,...EX.filter(x=>!x.old&&!hid.has(x.id)).map(x=>x.id)])].filter(id=>EXM[id]&&(isClaudia()?EXM[id].claudia:!EXM[id].claudia||logged.includes(id)));
+  const order=[...new Set(ui.view==='argentina'?[...sess,S.ex]:[...sess,...logged,...EX.filter(x=>!x.old&&!hid.has(x.id)).map(x=>x.id)])].filter(id=>EXM[id]&&(isClaudia()?EXM[id].claudia:!EXM[id].claudia||logged.includes(id)));
   const lbl=(e.u||{reps:'repeticiones',time:'segundos',min:'minutos'}[e.type])+(e.side&&e.type!=='min'?' por lado':'');
   const shown=S.timer?Math.floor((Date.now()-S.timer)/1000):S.val;
   const bits=[];
@@ -2025,6 +2057,7 @@ function progMsg(id){
   if(mine.length<d.sets||!mine.every(s=>s.val>=d.top)) return null;
   const kg=Math.max(0,...mine.map(s=>s.kg||0));
   if(e.cap&&kg>=e.cap) return 'Estás en el máximo del equipo: bajada de 3-4", pausa de 2", a una pierna o más reps';
+  if(id.startsWith('arg')) return 'Todas en el tope: revisa la progresión de Argentina, con buena técnica y sin dolor';
   if(id==='v5domBanda') return 'Todas en el tope: si la técnica es buena y no hay dolor, reduce asistencia';
   if(id==='pushInc') return 'Todas en el tope: si la técnica es buena y no hay dolor, baja la altura';
   if(e.mob)return null;
@@ -2033,7 +2066,7 @@ function progMsg(id){
 function finishToday(ex,edited){
   const w=todayW(); if(!w) return;
   const n=w.sets.filter(s=>s.ex===ex&&owns(s)).length, name=EXM[ex]?EXM[ex].name.toLowerCase():ex;
-  ui.view='hoy'; render();
+  if(ui.view!=='argentina') ui.view='hoy'; render();
   const pm=!edited&&progMsg(ex);
   const d=dose(ex);
   if(!edited&&d&&n===d.sets) cheer();
@@ -2079,7 +2112,10 @@ document.addEventListener('click',ev=>{
     case 'pt': ui.pt=+el.dataset.i; render(); break;
     case 'dv': ui.dv=+el.dataset.v; render(); break;
     case 'sess':{const k=el.dataset.v||null;if(k&&!activeKeys().includes(k))break;const w=ensureToday();w[sessionField()]=k;if(k&&!db.v5Start)db.v5Start=monday(todayISO());if(!save())break;render({top:true});break}
-    case 'who':{const next=['maca','elias','claudia'].includes(el.dataset.v)?el.dataset.v:'maca';if(who()===next)break;const prev=db.who;db.who=next;if(!save()){db.who=prev;break}ui.view='hoy';ui.pex=[...activeIds()][0];ui.pt=null;render({top:true});break}
+    case 'who':{const next=['maca','elias','claudia'].includes(el.dataset.v)?el.dataset.v:'maca';if(who()===next)break;const prev=db.who;db.who=next;if(!save()){db.who=prev;break}if(ui.view!=='argentina')ui.view='hoy';ui.pex=[...activeIds()][0];ui.pt=null;render({top:true});break}
+    case 'arg-day':{const k=+el.dataset.v;if(ARG_DAYS[k]){ui.argDay=k;render()}break}
+    case 'arg-week':{const k=+el.dataset.v;if(![1,2,3].includes(k))break;const p=db.argWeek;db.argWeek=k;if(!save()){db.argWeek=p;break}render();break}
+    case 'arg-curl':{const p=db.argNoSmooth;db.argNoSmooth=el.dataset.v==='1';if(!save()){db.argNoSmooth=p;break}render();break}
     case 'rdl':{const prev=db.v5RdlAssist;db.v5RdlAssist=el.dataset.v==='1';if(!save()){db.v5RdlAssist=prev;break}render();break}
 
     case 'back': history.back(); break;
@@ -2204,7 +2240,7 @@ window.addEventListener('resize',fitDock);
 window.addEventListener('popstate',ev=>{
   if(ui.sheet) closeSheet();
   const st=ev.state||{}, h=location.hash.slice(1);
-  ui.view=st.view||(['hoy','ejercicios','progreso','historial'].includes(h)?h:'hoy');
+  ui.view=st.view||(['hoy','ejercicios','progreso','historial','argentina'].includes(h)?h:'hoy');
   if(st.ex) ui.ex=st.ex;
   if(st.pex) ui.pex=st.pex;
   render({top:true});
